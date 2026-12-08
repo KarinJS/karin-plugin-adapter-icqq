@@ -37,7 +37,6 @@ interface AccountModalProps {
 interface FormState {
   qq: string
   password: string
-  clearPassword: boolean
   enable: boolean
   platform: Platform
   ver: string
@@ -52,7 +51,6 @@ interface FormState {
 const emptyForm: FormState = {
   qq: '',
   password: '',
-  clearPassword: false,
   enable: true,
   platform: 1,
   ver: '',
@@ -67,8 +65,7 @@ const emptyForm: FormState = {
 function accountToForm (account: Account): FormState {
   return {
     qq: String(account.qq),
-    password: '',
-    clearPassword: false,
+    password: account.password ?? '',
     enable: account.enable,
     platform: account.cfg.platform,
     ver: account.cfg.ver,
@@ -106,6 +103,8 @@ export function AccountModal ({ open, account, onOpenChange, onSaved }: AccountM
   const [fieldErrors, setFieldErrors] = useState<{ qq?: string, password?: string }>({})
 
   const editingQq = account?.qq ?? null
+  /** 旧版 core 不返回 password 字段，此时不能把空值当成用户清空密码 */
+  const passwordLoaded = !account || typeof account.password === 'string'
 
   useEffect(() => {
     if (!open) return
@@ -131,8 +130,8 @@ export function AccountModal ({ open, account, onOpenChange, onSaved }: AccountM
     })
   }
 
-  /** 未填写密码时使用扫码登录；icqq 只有 MacOS / 安卓手表协议支持扫码 */
-  const qrMode = !form.password && (account ? (!account.hasPassword || form.clearPassword) : true)
+  /** 密码为空时使用扫码登录；icqq 只有 MacOS / 安卓手表协议支持扫码 */
+  const qrMode = passwordLoaded && !form.password
   const qrPlatform = form.platform === 3 || form.platform === 4
 
   const submit = async (event: FormEvent): Promise<void> => {
@@ -175,7 +174,11 @@ export function AccountModal ({ open, account, onOpenChange, onSaved }: AccountM
     const input: AccountInput = {
       qq: account ? account.qq : Number(qqText),
       password: form.password,
-      clearPassword: form.clearPassword,
+      /**
+       * 编辑时密码框为空即表示用户主动清空密码，改为扫码登录。
+       * 旧版 core 不返回密码时保持原来的「留空即不修改」语义。
+       */
+      clearPassword: Boolean(account) && passwordLoaded && form.password.length === 0,
       enable: form.enable,
       platform: form.platform,
       ver: form.ver.trim(),
@@ -210,7 +213,7 @@ export function AccountModal ({ open, account, onOpenChange, onSaved }: AccountM
 
   const title = account ? '编辑账号' : '新增账号'
   const description = account
-    ? '更新账号配置并重新登录，留空的密码会保持不变。'
+    ? '更新账号配置并重新登录；密码默认隐藏，点击眼睛图标可查看或修改。'
     : '填写 QQ 号和登录方式，保存后会立即尝试登录。'
 
   return (
@@ -276,7 +279,7 @@ export function AccountModal ({ open, account, onOpenChange, onSaved }: AccountM
 
                   <label className="flex flex-col gap-1.5">
                     <span className="text-xs font-medium">
-                      密码 <span className="font-normal text-muted">可选</span>
+                      密码 <span className="font-normal text-muted">{account ? '默认隐藏' : '可选'}</span>
                     </span>
                     <InputGroup
                       className="min-w-0"
@@ -294,12 +297,12 @@ export function AccountModal ({ open, account, onOpenChange, onSaved }: AccountM
                           patch({ password: event.target.value })
                           clearFieldError('password')
                         }}
-                        placeholder={account?.hasPassword ? '留空则保留现有密码' : '留空则使用扫码登录'}
+                        placeholder="留空则使用扫码登录"
                         autoComplete="new-password"
                         maxLength={256}
                         aria-label="密码"
+                        spellCheck={false}
                         className="min-w-0"
-                        disabled={form.clearPassword}
                       />
                       <InputGroup.Suffix>
                         <Button
@@ -315,11 +318,11 @@ export function AccountModal ({ open, account, onOpenChange, onSaved }: AccountM
                       </InputGroup.Suffix>
                     </InputGroup>
                     <span className={cn('text-[11px] leading-relaxed', fieldErrors.password ? 'text-danger' : 'text-muted')}>
-                      {fieldErrors.password || (account?.hasPassword && !form.clearPassword
-                        ? '已保存密码；留空则继续使用原密码'
-                        : qrMode
-                          ? '未填写密码，保存后将使用扫码登录（仅支持 MacOS / 安卓手表协议）'
-                          : '密码仅保存在 Karin 的插件配置文件中')}
+                      {fieldErrors.password || (!passwordLoaded
+                        ? '当前后端未返回密码，留空保存会保持原密码不变'
+                        : form.password
+                          ? '密码默认隐藏，点击眼睛图标可查看，修改后保存并重新登录即生效'
+                          : '未填写密码，保存后将使用扫码登录（仅支持 MacOS / 安卓手表协议）')}
                     </span>
                   </label>
                 </div>
@@ -417,17 +420,6 @@ export function AccountModal ({ open, account, onOpenChange, onSaved }: AccountM
                     title="缓存群成员"
                     description="群多时会额外占用约 100MB 以上内存"
                   />
-                  {account?.hasPassword && (
-                    <OptionSwitch
-                      isSelected={form.clearPassword}
-                      onChange={value => {
-                        patch(value ? { clearPassword: true, password: '' } : { clearPassword: false })
-                        clearFieldError('password')
-                      }}
-                      title="清除已保存密码"
-                      description="勾选后下次登录改用扫码方式"
-                    />
-                  )}
                 </div>
 
                 <details

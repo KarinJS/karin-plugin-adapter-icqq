@@ -53,6 +53,8 @@ export interface Account {
   qq: number
   enable: boolean
   hasPassword: boolean
+  /** 明文密码；旧版 core 可能不返回该字段 */
+  password?: string
   cfg: AccountCfg
   runtime: AccountRuntime
   verification?: Verification

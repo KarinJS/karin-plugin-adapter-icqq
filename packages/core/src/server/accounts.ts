@@ -24,6 +24,11 @@ export interface AccountView {
   qq: number
   enable: boolean
   hasPassword: boolean
+  /**
+   * 明文密码，供编辑弹窗预填。
+   * 仅在通过 Karin 鉴权的管理接口中返回，前端默认以密码框隐藏。
+   */
+  password: string
   cfg: AccountCfg
   runtime: AccountRuntimeView
   verification?: VerificationView
@@ -95,7 +100,7 @@ function validateOptionalPath (value: string, label: string): string | null {
   return null
 }
 
-/** 将账号配置转换为前端安全数据（不返回密码） */
+/** 将账号配置转换为前端数据（含密码，前端默认隐藏显示） */
 export function toAccountView (account: CfgType): AccountView {
   const enabled = account.enable !== false
   const runtime: AccountRuntimeView = enabled
@@ -111,6 +116,7 @@ export function toAccountView (account: CfgType): AccountView {
     qq: account.qq,
     enable: enabled,
     hasPassword: Boolean(account.password),
+    password: account.password || '',
     cfg: { ...account.cfg },
     runtime,
     ...(verification ? { verification } : {})
