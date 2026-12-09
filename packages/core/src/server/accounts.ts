@@ -1,3 +1,4 @@
+import { getApkVersionOptions, type ApkVersionOption } from '@/core/apk'
 import { getIcqqVersion } from '@/core/version'
 import {
   Config,
@@ -120,6 +121,26 @@ export function toAccountView (account: CfgType): AccountView {
     cfg: { ...account.cfg },
     runtime,
     ...(verification ? { verification } : {})
+  }
+}
+
+/** 各登录平台可选的协议版本 */
+export interface ApkVersionsPayload {
+  icqqVersion: string
+  /** key 为平台编号（1-6），value 为该平台支持的协议版本 */
+  platforms: Record<string, ApkVersionOption[]>
+}
+
+/** 读取各登录平台支持的协议版本 */
+export function getApkVersionsPayload (): ApkVersionsPayload {
+  const platforms: Record<string, ApkVersionOption[]> = {}
+  for (const platform of PLATFORMS) {
+    platforms[String(platform)] = getApkVersionOptions(platform)
+  }
+
+  return {
+    icqqVersion: getIcqqVersion(),
+    platforms
   }
 }
 

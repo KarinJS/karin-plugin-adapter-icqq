@@ -58,6 +58,7 @@ http://127.0.0.1:7777/icqq/web
 - 签名服务器地址默认隐藏，点击右侧眼睛图标后才显示完整 URL，避免截图误暴露
 - 编辑账号时密码会预填到密码框并默认隐藏，点击眼睛图标即可查看或修改；清空后保存则改为扫码登录
 - 配置登录平台、协议版本、日志等级、群成员缓存、ffmpeg / ffprobe 路径
+- 协议版本从 icqq 内置列表（含手动补充版本）读取，并按当前登录平台过滤；下拉选择或手动输入均可
 - 修改后立即写入插件配置，并尽量热应用到运行中的账号
 
 页面内的请求统一走同源接口 `/icqq/api/v1`，使用 Karin WebUI 的登录态鉴权。账号接口会返回用于编辑弹窗预填的密码，页面默认以密码框隐藏，点击眼睛图标才显示；请确保 Karin WebUI 本身不对外公开。
@@ -86,6 +87,7 @@ http://127.0.0.1:7777/icqq/web
 | 方法 | 路径 | 说明 |
 | --- | --- | --- |
 | GET | `/icqq/api/v1/accounts` | 获取账号列表与运行状态 |
+| GET | `/icqq/api/v1/accounts/versions` | 获取各登录平台支持的协议版本 |
 | POST | `/icqq/api/v1/accounts/create` | 创建账号 |
 | POST | `/icqq/api/v1/accounts/update` | 更新账号 |
 | POST | `/icqq/api/v1/accounts/delete` | 删除账号 |

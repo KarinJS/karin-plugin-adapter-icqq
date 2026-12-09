@@ -88,6 +88,24 @@ export interface AccountInput {
   ffprobePath: string
 }
 
+/** icqq 支持的协议版本 */
+export interface ApkVersionOption {
+  /** 短版本号，例如 9.3.60，保存到账号配置的 ver */
+  ver: string
+  /** 该短版本对应的第一个协议包的完整版本号，仅用于展示和搜索 */
+  version: string
+  /** 协议包名称 */
+  name: string
+  /** 协议设备显示名 */
+  display: string
+}
+
+/** 各登录平台支持的协议版本，key 为平台编号 */
+export interface ApkVersionsPayload {
+  icqqVersion: string
+  platforms: Record<string, ApkVersionOption[]>
+}
+
 export interface MutationResult extends AccountsPayload {
   account?: Account
   qq?: number

@@ -1,6 +1,7 @@
 import type {
   AccountInput,
   AccountsPayload,
+  ApkVersionsPayload,
   MutationResult,
   RuntimeMutationResult,
   Verification
@@ -104,6 +105,11 @@ async function request<T> (path: string, options: RequestOptions = {}): Promise<
 /** 获取账号列表 */
 export function fetchAccounts (): Promise<AccountsPayload> {
   return request<AccountsPayload>('/accounts', { method: 'GET' })
+}
+
+/** 获取各登录平台支持的协议版本 */
+export function fetchApkVersions (): Promise<ApkVersionsPayload> {
+  return request<ApkVersionsPayload>('/accounts/versions', { method: 'GET' })
 }
 
 /** 保存全局配置 */

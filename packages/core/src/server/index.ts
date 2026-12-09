@@ -21,6 +21,7 @@ import {
   deleteAccount,
   findAccount,
   getAccountsPayload,
+  getApkVersionsPayload,
   parseQQ,
   updateAccount,
   updateGlobalConfig
@@ -74,6 +75,10 @@ export function initServer (): void {
 
   router.get('/accounts', (_req, res) => {
     createSuccessResponse(res, getAccountsPayload())
+  })
+
+  router.get('/accounts/versions', (_req, res) => {
+    createSuccessResponse(res, getApkVersionsPayload())
   })
 
   router.post('/config', handle(async (req, res) => {

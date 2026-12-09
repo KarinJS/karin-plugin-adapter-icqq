@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import type { FormEvent } from 'react'
 import {
   Alert,
   Button,
+  ComboBox,
   Input,
   InputGroup,
   ListBox,
@@ -21,9 +22,9 @@ import {
   SlidersHorizontal,
   Sparkles
 } from 'lucide-react'
-import { createAccount, updateAccount } from '../api'
+import { createAccount, fetchApkVersions, updateAccount } from '../api'
 import { logLevelOptions, platformOptions } from '../constants'
-import type { Account, AccountInput, LogLevel, Platform } from '../types'
+import type { Account, AccountInput, ApkVersionOption, LogLevel, Platform } from '../types'
 import { OptionSwitch } from './OptionSwitch'
 import { SensitiveInput } from './SensitiveInput'
 
@@ -94,6 +95,9 @@ const invalidFieldStyle = {
   boxShadow: '0 0 0 2px color-mix(in srgb, var(--danger) 25%, transparent)'
 }
 
+/** 平台没有对应版本时复用的空列表，避免每次渲染都新建数组 */
+const EMPTY_VERSIONS: ApkVersionOption[] = []
+
 export function AccountModal ({ open, account, onOpenChange, onSaved }: AccountModalProps) {
   const [form, setForm] = useState<FormState>(emptyForm)
   const [showPassword, setShowPassword] = useState(false)
@@ -101,6 +105,9 @@ export function AccountModal ({ open, account, onOpenChange, onSaved }: AccountM
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [fieldErrors, setFieldErrors] = useState<{ qq?: string, password?: string }>({})
+  const [versions, setVersions] = useState<Record<string, ApkVersionOption[]>>({})
+  const [versionsLoading, setVersionsLoading] = useState(false)
+  const [versionsError, setVersionsError] = useState<string | null>(null)
 
   const editingQq = account?.qq ?? null
   /** 旧版 core 不返回 password 字段，此时不能把空值当成用户清空密码 */
@@ -116,6 +123,29 @@ export function AccountModal ({ open, account, onOpenChange, onSaved }: AccountM
     setError(null)
     setFieldErrors({})
   }, [open, editingQq])
+
+  /** 打开弹窗时读取 icqq 支持的协议版本，失败也不影响手动输入 */
+  useEffect(() => {
+    if (!open) return
+    let cancelled = false
+
+    setVersionsLoading(true)
+    setVersionsError(null)
+    void fetchApkVersions()
+      .then(payload => {
+        if (!cancelled) setVersions(payload.platforms)
+      })
+      .catch(err => {
+        if (!cancelled) setVersionsError(err instanceof Error ? err.message : '读取协议版本失败')
+      })
+      .finally(() => {
+        if (!cancelled) setVersionsLoading(false)
+      })
+
+    return () => {
+      cancelled = true
+    }
+  }, [open])
 
   const patch = (value: Partial<FormState>): void => {
     setForm(current => ({ ...current, ...value }))
@@ -133,6 +163,28 @@ export function AccountModal ({ open, account, onOpenChange, onSaved }: AccountM
   /** 密码为空时使用扫码登录；icqq 只有 MacOS / 安卓手表协议支持扫码 */
   const qrMode = passwordLoaded && !form.password
   const qrPlatform = form.platform === 3 || form.platform === 4
+
+  /** 当前登录平台支持的协议版本 */
+  const platformVersions = versions[String(form.platform)] ?? EMPTY_VERSIONS
+
+  /**
+   * ComboBox 的选项和保存值都使用短版本号（例如 9.1.15），
+   * 完整版本号只在手动填写时参与匹配，避免自动填入用户不熟悉的完整版本。
+   */
+  const selectedVersionKey = useMemo(() => {
+    const current = form.ver.trim()
+    if (!current) return null
+    const matched = platformVersions.find(option => option.ver === current || option.version === current)
+    return matched ? matched.ver : null
+  }, [form.ver, platformVersions])
+
+  const versionHint = versionsLoading
+    ? '正在从 icqq 读取该平台支持的协议版本…'
+    : versionsError
+      ? `读取协议版本失败：${versionsError}；仍可手动输入`
+      : platformVersions.length > 0
+        ? `已从 icqq 读取 ${platformVersions.length} 个可用版本，可下拉选择或手动输入（如 9.3.60）；留空使用最新版本`
+        : '当前平台暂无可用版本列表，可手动输入；留空使用最新版本'
 
   const submit = async (event: FormEvent): Promise<void> => {
     event.preventDefault()
@@ -333,7 +385,15 @@ export function AccountModal ({ open, account, onOpenChange, onSaved }: AccountM
                     <Select
                       selectedKey={String(form.platform)}
                       onSelectionChange={key => {
-                        patch({ platform: Number(key) as Platform })
+                        if (key == null) return
+                        const nextPlatform = Number(key) as Platform
+                        const nextVersions = versions[String(nextPlatform)] ?? EMPTY_VERSIONS
+                        const currentVer = form.ver.trim()
+                        /** 切换平台后保留仍然可用的版本，避免保存出平台与版本不匹配的配置 */
+                        const keepVersion = !currentVer ||
+                          nextVersions.length === 0 ||
+                          nextVersions.some(option => option.version === currentVer || option.ver === currentVer)
+                        patch({ platform: nextPlatform, ver: keepVersion ? form.ver : '' })
                         clearFieldError('password')
                       }}
                       aria-label="登录平台"
@@ -361,19 +421,68 @@ export function AccountModal ({ open, account, onOpenChange, onSaved }: AccountM
                     </span>
                   </div>
 
-                  <label className="flex flex-col gap-1.5">
+                  <div className="flex flex-col gap-1.5">
                     <span className="text-xs font-medium">
                       协议版本 <span className="font-normal text-muted">可选</span>
                     </span>
-                    <Input
-                      value={form.ver}
-                      onChange={event => patch({ ver: event.target.value })}
-                      placeholder="留空使用最新版本"
-                      maxLength={32}
+                    <ComboBox
+                      allowsCustomValue
+                      fullWidth
+                      menuTrigger="input"
                       aria-label="协议版本"
-                      autoComplete="off"
-                    />
-                  </label>
+                      inputValue={form.ver}
+                      onInputChange={value => patch({ ver: value })}
+                      selectedKey={selectedVersionKey}
+                      defaultFilter={(text, value) => {
+                        const keyword = value.trim().toLowerCase()
+                        if (!keyword) return true
+                        if (text.toLowerCase().includes(keyword)) return true
+                        /** 输入完整版本号时也能搜到对应的短版本 */
+                        return platformVersions.some(option =>
+                          option.ver === text && option.version.toLowerCase().includes(keyword)
+                        )
+                      }}
+                      onSelectionChange={key => {
+                        if (key == null) return
+                        const option = platformVersions.find(item => item.ver === String(key))
+                        if (option) patch({ ver: option.ver })
+                      }}
+                    >
+                      <ComboBox.InputGroup className="min-w-0">
+                        <Input
+                          placeholder="留空使用最新版本"
+                          maxLength={32}
+                          autoComplete="off"
+                          spellCheck={false}
+                          aria-label="协议版本"
+                          className="min-w-0"
+                        />
+                        <ComboBox.Trigger />
+                      </ComboBox.InputGroup>
+                      <ComboBox.Popover>
+                        <ListBox>
+                          {platformVersions.map(option => (
+                            <ListBox.Item
+                              key={option.ver}
+                              id={option.ver}
+                              textValue={option.ver}
+                            >
+                              <span
+                                className="min-w-0 flex-1 truncate font-mono text-xs"
+                                title={option.version}
+                              >
+                                {option.ver}
+                              </span>
+                              <ListBox.ItemIndicator />
+                            </ListBox.Item>
+                          ))}
+                        </ListBox>
+                      </ComboBox.Popover>
+                    </ComboBox>
+                    <span className={cn('text-[11px] leading-relaxed', versionsError ? 'text-warning' : 'text-muted')}>
+                      {versionHint}
+                    </span>
+                  </div>
                 </div>
 
                 <div className="mt-4 flex flex-col gap-1.5">
