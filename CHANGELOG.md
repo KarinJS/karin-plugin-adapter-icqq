@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.8.3](https://github.com/KarinJS/karin-plugin-adapter-icqq/compare/adapter-icqq-v1.8.2...adapter-icqq-v1.8.3) (2026-12-09)
+
+
+### Bug Fixes
+
+* 优化web ([163098f](https://github.com/KarinJS/karin-plugin-adapter-icqq/commit/163098fdd667c8bcdd30d56595c064b710357558))
+* 优化web协议版本选择 ([480ad63](https://github.com/KarinJS/karin-plugin-adapter-icqq/commit/480ad63ab62c023330d9fbebff837dbee0b53fc3))
+
 ## [1.8.2](https://github.com/KarinJS/karin-plugin-adapter-icqq/compare/adapter-icqq-v1.8.1...adapter-icqq-v1.8.2) (2026-10-23)
 
 
