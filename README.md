@@ -73,6 +73,8 @@ http://127.0.0.1:7777/icqq/web
 - 过码服务地址仅支持兼容 `icqq.qwqo.cn` API 的 `http(s)` 根地址，不支持子路径，便于使用官方公开仓库自建服务
 - 验证结果由后端轮询并自动提交给登录流程
 - 登录保护（短信验证）的官方链接不在过码服务支持范围内，弹窗会直接展示「发送验证码 / 提交验证码」入口，并提供官方验证页面链接
+- 手机访问时点击官方验证页面链接，会优先唤起 QQ 在 QQ 内打开；未安装 QQ 或唤起失败时自动改用浏览器打开
+- 在官方页面完成验证后，点击「我已完成验证，重新上线」即可继续登录，不需要手动下线再上线
 - 验证窗口关闭不会取消登录，账号仍会保持待验证状态
 - 登录流程失败（如「QQ版本过低」）后会清理验证状态，账号显示「异常」并在 QQ 号下方保留错误原因
 
@@ -96,6 +98,7 @@ http://127.0.0.1:7777/icqq/web
 | POST | `/icqq/api/v1/accounts/verification/renew` | 重新发起当前登录验证 |
 | POST | `/icqq/api/v1/accounts/verification/sms/send` | 发送登录短信验证码 |
 | POST | `/icqq/api/v1/accounts/verification/sms/submit` | 提交登录短信验证码 |
+| POST | `/icqq/api/v1/accounts/verification/complete` | 官方页面完成验证后重新上线继续登录 |
 | POST | `/icqq/api/v1/config` | 保存全局签名服务器与过码服务地址 |
 
 所有接口都需要在请求头中携带 Karin 的 `Authorization: Bearer <accessToken>` 与 `x-user-id`。

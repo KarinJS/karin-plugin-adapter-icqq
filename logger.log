@@ -1,0 +1,609 @@
+[11:56:13.279][INFO] [ICQQ Adapter] 正在停止账号 156954710: 重新登录
+[11:56:13.635][WARN] [service][卸载Bot] 未找到指定Bot: {"type":"index","idOrIndex":3}
+[11:56:13.636][INFO] [156954710]账号下线:
+主动下线
+发送#QQ上线156954710 重新登陆
+[11:56:13.637][INFO] [37m[Bot:102072123][39m [32mSend Proactive private[39m console: [156954710]账号下线:
+主动下线
+发送#QQ上线156954710 重新登陆
+[11:56:14.172][ERRO] [37m[Bot:102072123][39m 主动消息发送失败:[156954710]账号下线:
+主动下线
+发送#QQ上线156954710 重新登陆
+[11:56:14.173][ERRO] Error: [axios] 请求失败
+请求路径: /v2/users/console/messages
+请求数据: {"msg_type":2,"markdown":{"content":"[156954710]账号下线:\n主动下线\n发送#QQ上线156954710 重新登陆"}}
+错误详情: [HTTP 400] | [Code 40011028] | 请求的资源不存在(用户/群已注销)
+TraceID: 9d8395aea2d9adbff0b9ab213b0b9a87
+响应数据: {"message":"请求的资源不存在(用户/群已注销)","code":11255,"err_code":40011028,"trace_id":"9d8395aea2d9adbff0b9ab213b0b9a87"}
+    at formatError (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:503:10)
+    at MessagesApi.post (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:546:10)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async sendQQWithEventFallback (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:2969:10)
+    at async flushQQ (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:2949:15)
+    at async AdapterQQBot.sendMsg (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:3736:19)
+    at async bot.sendMsg (file:///root/Karin/node_modules/.pnpm/node-karin@1.18.0/node_modules/node-karin/dist/file-aAX1lz8l.mjs:13648:19)
+    at async Other.sendMsg (file:///root/Karin/node_modules/.pnpm/node-karin@1.18.0/node_modules/node-karin/dist/file-aAX1lz8l.mjs:13718:12)
+    at async sendToAllAdmin (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-icqq@1.8.3_@icqqjs+icqq@1.12.3/node_modules/@karinjs/adapter-icqq/dist/index.js:53:3)
+[11:56:14.174][INFO] [37m[Bot:102072123][39m [32mSend Proactive private[39m 2624367622: [156954710]账号下线:
+主动下线
+发送#QQ上线156954710 重新登陆
+[11:56:14.174][ERRO] [37m[Bot:102072123][39m 主动消息发送失败:[156954710]账号下线:
+主动下线
+发送#QQ上线156954710 重新登陆
+[11:56:14.174][ERRO] Error: [sendQQ] 私聊 peer 不是有效 openid: 2624367622。QQ 官方 Bot API 不使用 QQ 号/群号寻址，请让对方先给机器人发一条消息，从事件中获取其 openid 后填入配置
+    at assertOpenIdPeer (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:2739:8)
+    at sendQQ (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:2724:2)
+    at AdapterQQBot.sendMsg (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:3736:25)
+    at bot.sendMsg (file:///root/Karin/node_modules/.pnpm/node-karin@1.18.0/node_modules/node-karin/dist/file-aAX1lz8l.mjs:13648:39)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async Other.sendMsg (file:///root/Karin/node_modules/.pnpm/node-karin@1.18.0/node_modules/node-karin/dist/file-aAX1lz8l.mjs:13718:12)
+    at async sendToAllAdmin (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-icqq@1.8.3_@icqqjs+icqq@1.12.3/node_modules/@karinjs/adapter-icqq/dist/index.js:53:3)
+[11:56:14.176][INFO] [37m[Bot:102072123][39m [32mSend Proactive private[39m 2066855608: [156954710]账号下线:
+主动下线
+发送#QQ上线156954710 重新登陆
+[11:56:14.177][ERRO] [37m[Bot:102072123][39m 主动消息发送失败:[156954710]账号下线:
+主动下线
+发送#QQ上线156954710 重新登陆
+[11:56:14.177][ERRO] Error: [sendQQ] 私聊 peer 不是有效 openid: 2066855608。QQ 官方 Bot API 不使用 QQ 号/群号寻址，请让对方先给机器人发一条消息，从事件中获取其 openid 后填入配置
+    at assertOpenIdPeer (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:2739:8)
+    at sendQQ (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:2724:2)
+    at AdapterQQBot.sendMsg (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:3736:25)
+    at bot.sendMsg (file:///root/Karin/node_modules/.pnpm/node-karin@1.18.0/node_modules/node-karin/dist/file-aAX1lz8l.mjs:13648:39)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async Other.sendMsg (file:///root/Karin/node_modules/.pnpm/node-karin@1.18.0/node_modules/node-karin/dist/file-aAX1lz8l.mjs:13718:12)
+    at async sendToAllAdmin (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-icqq@1.8.3_@icqqjs+icqq@1.12.3/node_modules/@karinjs/adapter-icqq/dist/index.js:53:3)
+[11:56:14.177][INFO] [37m[Bot:102072123][39m [32mSend Proactive private[39m 1129317309: [156954710]账号下线:
+主动下线
+发送#QQ上线156954710 重新登陆
+[11:56:14.178][ERRO] [37m[Bot:102072123][39m 主动消息发送失败:[156954710]账号下线:
+主动下线
+发送#QQ上线156954710 重新登陆
+[11:56:14.178][ERRO] Error: [sendQQ] 私聊 peer 不是有效 openid: 1129317309。QQ 官方 Bot API 不使用 QQ 号/群号寻址，请让对方先给机器人发一条消息，从事件中获取其 openid 后填入配置
+    at assertOpenIdPeer (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:2739:8)
+    at sendQQ (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:2724:2)
+    at AdapterQQBot.sendMsg (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:3736:25)
+    at bot.sendMsg (file:///root/Karin/node_modules/.pnpm/node-karin@1.18.0/node_modules/node-karin/dist/file-aAX1lz8l.mjs:13648:39)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async Other.sendMsg (file:///root/Karin/node_modules/.pnpm/node-karin@1.18.0/node_modules/node-karin/dist/file-aAX1lz8l.mjs:13718:12)
+    at async sendToAllAdmin (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-icqq@1.8.3_@icqqjs+icqq@1.12.3/node_modules/@karinjs/adapter-icqq/dist/index.js:53:3)
+[11:56:14.178][INFO] [37m[Bot:102072123][39m [32mSend Proactive private[39m 3650502250: [156954710]账号下线:
+主动下线
+发送#QQ上线156954710 重新登陆
+[11:56:14.179][ERRO] [37m[Bot:102072123][39m 主动消息发送失败:[156954710]账号下线:
+主动下线
+发送#QQ上线156954710 重新登陆
+[11:56:14.179][ERRO] Error: [sendQQ] 私聊 peer 不是有效 openid: 3650502250。QQ 官方 Bot API 不使用 QQ 号/群号寻址，请让对方先给机器人发一条消息，从事件中获取其 openid 后填入配置
+    at assertOpenIdPeer (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:2739:8)
+    at sendQQ (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:2724:2)
+    at AdapterQQBot.sendMsg (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:3736:25)
+    at bot.sendMsg (file:///root/Karin/node_modules/.pnpm/node-karin@1.18.0/node_modules/node-karin/dist/file-aAX1lz8l.mjs:13648:39)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async Other.sendMsg (file:///root/Karin/node_modules/.pnpm/node-karin@1.18.0/node_modules/node-karin/dist/file-aAX1lz8l.mjs:13718:12)
+    at async sendToAllAdmin (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-icqq@1.8.3_@icqqjs+icqq@1.12.3/node_modules/@karinjs/adapter-icqq/dist/index.js:53:3)
+[11:56:14.180][INFO] [37m[Bot:102072123][39m [32mSend Proactive private[39m 289732555: [156954710]账号下线:
+主动下线
+发送#QQ上线156954710 重新登陆
+[11:56:14.180][ERRO] [37m[Bot:102072123][39m 主动消息发送失败:[156954710]账号下线:
+主动下线
+发送#QQ上线156954710 重新登陆
+[11:56:14.180][ERRO] Error: [sendQQ] 私聊 peer 不是有效 openid: 289732555。QQ 官方 Bot API 不使用 QQ 号/群号寻址，请让对方先给机器人发一条消息，从事件中获取其 openid 后填入配置
+    at assertOpenIdPeer (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:2739:8)
+    at sendQQ (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:2724:2)
+    at AdapterQQBot.sendMsg (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:3736:25)
+    at bot.sendMsg (file:///root/Karin/node_modules/.pnpm/node-karin@1.18.0/node_modules/node-karin/dist/file-aAX1lz8l.mjs:13648:39)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async Other.sendMsg (file:///root/Karin/node_modules/.pnpm/node-karin@1.18.0/node_modules/node-karin/dist/file-aAX1lz8l.mjs:13718:12)
+    at async sendToAllAdmin (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-icqq@1.8.3_@icqqjs+icqq@1.12.3/node_modules/@karinjs/adapter-icqq/dist/index.js:53:3)
+[11:56:14.181][INFO] [37m[Bot:102072123][39m [32mSend Proactive private[39m 1072411694: [156954710]账号下线:
+主动下线
+发送#QQ上线156954710 重新登陆
+[11:56:14.181][ERRO] [37m[Bot:102072123][39m 主动消息发送失败:[156954710]账号下线:
+主动下线
+发送#QQ上线156954710 重新登陆
+[11:56:14.182][ERRO] Error: [sendQQ] 私聊 peer 不是有效 openid: 1072411694。QQ 官方 Bot API 不使用 QQ 号/群号寻址，请让对方先给机器人发一条消息，从事件中获取其 openid 后填入配置
+    at assertOpenIdPeer (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:2739:8)
+    at sendQQ (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:2724:2)
+    at AdapterQQBot.sendMsg (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:3736:25)
+    at bot.sendMsg (file:///root/Karin/node_modules/.pnpm/node-karin@1.18.0/node_modules/node-karin/dist/file-aAX1lz8l.mjs:13648:39)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async Other.sendMsg (file:///root/Karin/node_modules/.pnpm/node-karin@1.18.0/node_modules/node-karin/dist/file-aAX1lz8l.mjs:13718:12)
+    at async sendToAllAdmin (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-icqq@1.8.3_@icqqjs+icqq@1.12.3/node_modules/@karinjs/adapter-icqq/dist/index.js:53:3)
+[11:56:14.182][INFO] [37m[Bot:102072123][39m [32mSend Proactive private[39m 20782972: [156954710]账号下线:
+主动下线
+发送#QQ上线156954710 重新登陆
+[11:56:14.183][ERRO] [37m[Bot:102072123][39m 主动消息发送失败:[156954710]账号下线:
+主动下线
+发送#QQ上线156954710 重新登陆
+[11:56:14.183][ERRO] Error: [sendQQ] 私聊 peer 不是有效 openid: 20782972。QQ 官方 Bot API 不使用 QQ 号/群号寻址，请让对方先给机器人发一条消息，从事件中获取其 openid 后填入配置
+    at assertOpenIdPeer (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:2739:8)
+    at sendQQ (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:2724:2)
+    at AdapterQQBot.sendMsg (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:3736:25)
+    at bot.sendMsg (file:///root/Karin/node_modules/.pnpm/node-karin@1.18.0/node_modules/node-karin/dist/file-aAX1lz8l.mjs:13648:39)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async Other.sendMsg (file:///root/Karin/node_modules/.pnpm/node-karin@1.18.0/node_modules/node-karin/dist/file-aAX1lz8l.mjs:13718:12)
+    at async sendToAllAdmin (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-icqq@1.8.3_@icqqjs+icqq@1.12.3/node_modules/@karinjs/adapter-icqq/dist/index.js:53:3)
+[11:56:14.183][INFO] [37m[Bot:102072123][39m [32mSend Proactive private[39m 1BC21C897E3E3CA8B920BB8C3A78872F: [156954710]账号下线:
+主动下线
+发送#QQ上线156954710 重新登陆
+[11:56:14.659][ERRO] [37m[Bot:102072123][39m 主动消息发送失败:[156954710]账号下线:
+主动下线
+发送#QQ上线156954710 重新登陆
+[11:56:14.660][ERRO] Error: [axios] 请求失败
+请求路径: /v2/users/1BC21C897E3E3CA8B920BB8C3A78872F/messages
+请求数据: {"msg_type":2,"markdown":{"content":"[156954710]账号下线:\n主动下线\n发送#QQ上线156954710 重新登陆"}}
+错误详情: [HTTP 400] | [Code 40011028] | 请求的资源不存在(用户/群已注销)
+TraceID: 2dffcbef789cc299dacef6408ba94989
+响应数据: {"message":"请求的资源不存在(用户/群已注销)","code":11255,"err_code":40011028,"trace_id":"2dffcbef789cc299dacef6408ba94989"}
+    at formatError (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:503:10)
+    at MessagesApi.post (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:546:10)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async sendQQWithEventFallback (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:2969:10)
+    at async flushQQ (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:2949:15)
+    at async AdapterQQBot.sendMsg (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:3736:19)
+    at async bot.sendMsg (file:///root/Karin/node_modules/.pnpm/node-karin@1.18.0/node_modules/node-karin/dist/file-aAX1lz8l.mjs:13648:19)
+    at async Other.sendMsg (file:///root/Karin/node_modules/.pnpm/node-karin@1.18.0/node_modules/node-karin/dist/file-aAX1lz8l.mjs:13718:12)
+    at async sendToAllAdmin (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-icqq@1.8.3_@icqqjs+icqq@1.12.3/node_modules/@karinjs/adapter-icqq/dist/index.js:53:3)
+[11:56:14.660][INFO] [37m[Bot:102072123][39m [32mSend Proactive private[39m 1FF5F597CD8F6FD557F1E60A885175D5: [156954710]账号下线:
+主动下线
+发送#QQ上线156954710 重新登陆
+[11:56:14.913][ERRO] [37m[Bot:102072123][39m 主动消息发送失败:[156954710]账号下线:
+主动下线
+发送#QQ上线156954710 重新登陆
+[11:56:14.913][ERRO] Error: [axios] 请求失败
+请求路径: /v2/users/1FF5F597CD8F6FD557F1E60A885175D5/messages
+请求数据: {"msg_type":2,"markdown":{"content":"[156954710]账号下线:\n主动下线\n发送#QQ上线156954710 重新登陆"}}
+错误详情: [HTTP 400] | [Code 40011028] | 请求的资源不存在(用户/群已注销)
+TraceID: d61fbff86682c7bcb007c80253c7c585
+响应数据: {"message":"请求的资源不存在(用户/群已注销)","code":11255,"err_code":40011028,"trace_id":"d61fbff86682c7bcb007c80253c7c585"}
+    at formatError (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:503:10)
+    at MessagesApi.post (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:546:10)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async sendQQWithEventFallback (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:2969:10)
+    at async flushQQ (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:2949:15)
+    at async AdapterQQBot.sendMsg (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:3736:19)
+    at async bot.sendMsg (file:///root/Karin/node_modules/.pnpm/node-karin@1.18.0/node_modules/node-karin/dist/file-aAX1lz8l.mjs:13648:19)
+    at async Other.sendMsg (file:///root/Karin/node_modules/.pnpm/node-karin@1.18.0/node_modules/node-karin/dist/file-aAX1lz8l.mjs:13718:12)
+    at async sendToAllAdmin (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-icqq@1.8.3_@icqqjs+icqq@1.12.3/node_modules/@karinjs/adapter-icqq/dist/index.js:53:3)
+[11:56:14.914][INFO] [37m[Bot:102072123][39m [32mSend Proactive private[39m 6A3EC3F4BAC99FD37AC8E37AC75403FA: [156954710]账号下线:
+主动下线
+发送#QQ上线156954710 重新登陆
+[11:56:15.235][ERRO] [37m[Bot:102072123][39m 主动消息发送失败:[156954710]账号下线:
+主动下线
+发送#QQ上线156954710 重新登陆
+[11:56:15.235][ERRO] Error: [axios] 请求失败
+请求路径: /v2/users/6A3EC3F4BAC99FD37AC8E37AC75403FA/messages
+请求数据: {"msg_type":2,"markdown":{"content":"[156954710]账号下线:\n主动下线\n发送#QQ上线156954710 重新登陆"}}
+错误详情: [HTTP 400] | [Code 40011028] | 请求的资源不存在(用户/群已注销)
+TraceID: 0e9c0a77d013cdc026ebccbac6bdf975
+响应数据: {"message":"请求的资源不存在(用户/群已注销)","code":11255,"err_code":40011028,"trace_id":"0e9c0a77d013cdc026ebccbac6bdf975"}
+    at formatError (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:503:10)
+    at MessagesApi.post (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:546:10)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async sendQQWithEventFallback (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:2969:10)
+    at async flushQQ (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:2949:15)
+    at async AdapterQQBot.sendMsg (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:3736:19)
+    at async bot.sendMsg (file:///root/Karin/node_modules/.pnpm/node-karin@1.18.0/node_modules/node-karin/dist/file-aAX1lz8l.mjs:13648:19)
+    at async Other.sendMsg (file:///root/Karin/node_modules/.pnpm/node-karin@1.18.0/node_modules/node-karin/dist/file-aAX1lz8l.mjs:13718:12)
+    at async sendToAllAdmin (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-icqq@1.8.3_@icqqjs+icqq@1.12.3/node_modules/@karinjs/adapter-icqq/dist/index.js:53:3)
+[11:56:15.236][INFO] [37m[Bot:102072123][39m [32mSend Proactive private[39m 3369906077: [156954710]账号下线:
+主动下线
+发送#QQ上线156954710 重新登陆
+[11:56:15.236][ERRO] [37m[Bot:102072123][39m 主动消息发送失败:[156954710]账号下线:
+主动下线
+发送#QQ上线156954710 重新登陆
+[11:56:15.237][ERRO] Error: [sendQQ] 私聊 peer 不是有效 openid: 3369906077。QQ 官方 Bot API 不使用 QQ 号/群号寻址，请让对方先给机器人发一条消息，从事件中获取其 openid 后填入配置
+    at assertOpenIdPeer (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:2739:8)
+    at sendQQ (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:2724:2)
+    at AdapterQQBot.sendMsg (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:3736:25)
+    at bot.sendMsg (file:///root/Karin/node_modules/.pnpm/node-karin@1.18.0/node_modules/node-karin/dist/file-aAX1lz8l.mjs:13648:39)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async Other.sendMsg (file:///root/Karin/node_modules/.pnpm/node-karin@1.18.0/node_modules/node-karin/dist/file-aAX1lz8l.mjs:13718:12)
+    at async sendToAllAdmin (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-icqq@1.8.3_@icqqjs+icqq@1.12.3/node_modules/@karinjs/adapter-icqq/dist/index.js:53:3)
+[11:56:15.237][INFO] [37m[Bot:102072123][39m [32mSend Proactive private[39m F6F535EE5FBB38E72AF6FC5A96A93AB2: [156954710]账号下线:
+主动下线
+发送#QQ上线156954710 重新登陆
+[11:56:16.525][ERRO] [37m[Bot:102072123][39m 主动消息发送失败:[156954710]账号下线:
+主动下线
+发送#QQ上线156954710 重新登陆
+[11:56:16.526][ERRO] Error: [axios] 请求失败
+请求路径: /v2/users/F6F535EE5FBB38E72AF6FC5A96A93AB2/messages
+请求数据: {"msg_type":2,"markdown":{"content":"[156954710]账号下线:\n主动下线\n发送#QQ上线156954710 重新登陆"}}
+错误详情: [HTTP 400] | [Code 40054004] | 消息发送失败, 无好友关系
+TraceID: 8d8a52851a1055957ba87c213cff1f9f
+响应数据: {"message":"消息发送失败, 无好友关系","code":40054004,"err_code":40054004,"trace_id":"8d8a52851a1055957ba87c213cff1f9f"}
+    at formatError (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:503:10)
+    at MessagesApi.post (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:546:10)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async sendQQWithEventFallback (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:2969:10)
+    at async flushQQ (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:2949:15)
+    at async AdapterQQBot.sendMsg (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:3736:19)
+    at async bot.sendMsg (file:///root/Karin/node_modules/.pnpm/node-karin@1.18.0/node_modules/node-karin/dist/file-aAX1lz8l.mjs:13648:19)
+    at async Other.sendMsg (file:///root/Karin/node_modules/.pnpm/node-karin@1.18.0/node_modules/node-karin/dist/file-aAX1lz8l.mjs:13718:12)
+    at async sendToAllAdmin (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-icqq@1.8.3_@icqqjs+icqq@1.12.3/node_modules/@karinjs/adapter-icqq/dist/index.js:53:3)
+[11:56:16.527][INFO] [37m[Bot:102072123][39m [32mSend Proactive private[39m D46F949F469D74B7A911DBDD58988B85: [156954710]账号下线:
+主动下线
+发送#QQ上线156954710 重新登陆
+[11:56:17.598][ERRO] [37m[Bot:102072123][39m 主动消息发送失败:[156954710]账号下线:
+主动下线
+发送#QQ上线156954710 重新登陆
+[11:56:17.598][ERRO] Error: [axios] 请求失败
+请求路径: /v2/users/D46F949F469D74B7A911DBDD58988B85/messages
+请求数据: {"msg_type":2,"markdown":{"content":"[156954710]账号下线:\n主动下线\n发送#QQ上线156954710 重新登陆"}}
+错误详情: [HTTP 400] | [Code 40054004] | 消息发送失败, 无好友关系
+TraceID: ba962b32920f4d57ee6d079004cc89f0
+响应数据: {"message":"消息发送失败, 无好友关系","code":40054004,"err_code":40054004,"trace_id":"ba962b32920f4d57ee6d079004cc89f0"}
+    at formatError (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:503:10)
+    at MessagesApi.post (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:546:10)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async sendQQWithEventFallback (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:2969:10)
+    at async flushQQ (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:2949:15)
+    at async AdapterQQBot.sendMsg (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:3736:19)
+    at async bot.sendMsg (file:///root/Karin/node_modules/.pnpm/node-karin@1.18.0/node_modules/node-karin/dist/file-aAX1lz8l.mjs:13648:19)
+    at async Other.sendMsg (file:///root/Karin/node_modules/.pnpm/node-karin@1.18.0/node_modules/node-karin/dist/file-aAX1lz8l.mjs:13718:12)
+    at async sendToAllAdmin (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-icqq@1.8.3_@icqqjs+icqq@1.12.3/node_modules/@karinjs/adapter-icqq/dist/index.js:53:3)
+[11:56:17.599][INFO] [37m[Bot:102072123][39m [32mSend Proactive private[39m 102072123@3E2E80F8D36219896AA5C0A9643F4D84: [156954710]账号下线:
+主动下线
+发送#QQ上线156954710 重新登陆
+[11:56:17.849][ERRO] [37m[Bot:102072123][39m 主动消息发送失败:[156954710]账号下线:
+主动下线
+发送#QQ上线156954710 重新登陆
+[11:56:17.850][ERRO] Error: [axios] 请求失败
+请求路径: /v2/users/102072123@3E2E80F8D36219896AA5C0A9643F4D84/messages
+请求数据: {"msg_type":2,"markdown":{"content":"[156954710]账号下线:\n主动下线\n发送#QQ上线156954710 重新登陆"}}
+错误详情: [HTTP 404] 未找到 API | [Code 40011036] | 请求Query参数user_id无效
+TraceID: 7abf3609432ac9a1066ccc9ee767e946
+响应数据: {"message":"请求Query参数user_id无效","code":11321,"err_code":40011036,"trace_id":"7abf3609432ac9a1066ccc9ee767e946"}
+    at formatError (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:503:10)
+    at MessagesApi.post (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:546:10)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async sendQQWithEventFallback (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:2969:10)
+    at async flushQQ (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:2949:15)
+    at async AdapterQQBot.sendMsg (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:3736:19)
+    at async bot.sendMsg (file:///root/Karin/node_modules/.pnpm/node-karin@1.18.0/node_modules/node-karin/dist/file-aAX1lz8l.mjs:13648:19)
+    at async Other.sendMsg (file:///root/Karin/node_modules/.pnpm/node-karin@1.18.0/node_modules/node-karin/dist/file-aAX1lz8l.mjs:13718:12)
+    at async sendToAllAdmin (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-icqq@1.8.3_@icqqjs+icqq@1.12.3/node_modules/@karinjs/adapter-icqq/dist/index.js:53:3)
+[11:56:17.851][INFO] [37m[Bot:102072123][39m [32mSend Proactive private[39m 76BF5C1D780F8BB7E2000CB224FEDB8E: [156954710]账号下线:
+主动下线
+发送#QQ上线156954710 重新登陆
+[11:56:18.872][ERRO] [37m[Bot:102072123][39m 主动消息发送失败:[156954710]账号下线:
+主动下线
+发送#QQ上线156954710 重新登陆
+[11:56:18.873][ERRO] Error: [axios] 请求失败
+请求路径: /v2/users/76BF5C1D780F8BB7E2000CB224FEDB8E/messages
+请求数据: {"msg_type":2,"markdown":{"content":"[156954710]账号下线:\n主动下线\n发送#QQ上线156954710 重新登陆"}}
+错误详情: [HTTP 400] | [Code 40054004] | 消息发送失败, 无好友关系
+TraceID: 5f91a10b29832ca785a6aa199ed4b41d
+响应数据: {"message":"消息发送失败, 无好友关系","code":40054004,"err_code":40054004,"trace_id":"5f91a10b29832ca785a6aa199ed4b41d"}
+    at formatError (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:503:10)
+    at MessagesApi.post (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:546:10)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async sendQQWithEventFallback (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:2969:10)
+    at async flushQQ (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:2949:15)
+    at async AdapterQQBot.sendMsg (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:3736:19)
+    at async bot.sendMsg (file:///root/Karin/node_modules/.pnpm/node-karin@1.18.0/node_modules/node-karin/dist/file-aAX1lz8l.mjs:13648:19)
+    at async Other.sendMsg (file:///root/Karin/node_modules/.pnpm/node-karin@1.18.0/node_modules/node-karin/dist/file-aAX1lz8l.mjs:13718:12)
+    at async sendToAllAdmin (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-icqq@1.8.3_@icqqjs+icqq@1.12.3/node_modules/@karinjs/adapter-icqq/dist/index.js:53:3)
+[11:56:21.056][INFO] [ICQQ Adapter] 账号 156954710 等待短信验证，请打开官方验证页面完成
+[11:57:51.943][INFO] [37m[Bot:102072123][39m 群消息: [413937E839C1ACA043AC7CD29988A618-050406E5DBDE2EDCCBE901A4B872FAB3(看见)] 2
+[11:59:37.094][INFO] [37m[Bot:102072123][39m 群消息: [896309DE07B77E415F8BA810FEDBDB71-C6AECC9D88A1D897B253188AC70C48A9(冷雨若汐)] [image:https://multimedia.nt.qq.com.cn/download?appid=1407&fileid=EhRA-Cc3McUl-owWSKCC39ku05FD8hjZvAIg_wookqTb1PnHmAMyBHByb2RQgL2jAVoQUujy640ECOC_uwoDwED27noC4UGCAQJneg&rkey=CAESOE4_cASDm1t15VyRk0j81OVPp6Z_lQ2Vb_lDY6osBVvUcxM9Q25l0O_6mCH2PLBSXOCQfpuj93IU&spec=0]
+[12:00:00.069][MARK] [定时任务][抖音推送][*/10 * * * *]: 开始执行
+[12:00:00.071][WARN] [37m[Bot:102072123][39m [getFriendList] QQ Official Bot API 暂不支持获取好友列表
+[12:00:00.088][MARK] [定时任务][抖音推送][*/10 * * * *]: 执行完成
+[12:00:00.107][MARK] [定时任务][B站推送][*/10 * * * *]: 开始执行
+[12:00:00.108][WARN] [37m[Bot:102072123][39m [getFriendList] QQ Official Bot API 暂不支持获取好友列表
+[12:00:00.140][WARN] [38;2;134;142;204m[karin-plugin-kkk][39m 没有已注册的 bot 可用于B站推送
+[12:00:00.141][MARK] [定时任务][B站推送][*/10 * * * *]: 执行完成
+[12:00:28.498][INFO] [ICQQ Adapter] 正在停止账号 156954710: 手动下线
+[12:00:28.748][WARN] [service][卸载Bot] 未找到指定Bot: {"type":"index","idOrIndex":0}
+[12:00:28.748][INFO] [156954710]账号下线:
+主动下线
+发送#QQ上线156954710 重新登陆
+[12:00:28.749][INFO] [37m[Bot:102072123][39m [32mSend Proactive private[39m console: [156954710]账号下线:
+主动下线
+发送#QQ上线156954710 重新登陆
+[12:00:29.182][ERRO] [37m[Bot:102072123][39m 主动消息发送失败:[156954710]账号下线:
+主动下线
+发送#QQ上线156954710 重新登陆
+[12:00:29.182][ERRO] Error: [axios] 请求失败
+请求路径: /v2/users/console/messages
+请求数据: {"msg_type":2,"markdown":{"content":"[156954710]账号下线:\n主动下线\n发送#QQ上线156954710 重新登陆"}}
+错误详情: [HTTP 400] | [Code 40011028] | 请求的资源不存在(用户/群已注销)
+TraceID: ffaba2992631a1f20ce28edf566e0a05
+响应数据: {"message":"请求的资源不存在(用户/群已注销)","code":11255,"err_code":40011028,"trace_id":"ffaba2992631a1f20ce28edf566e0a05"}
+    at formatError (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:503:10)
+    at MessagesApi.post (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:546:10)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async sendQQWithEventFallback (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:2969:10)
+    at async flushQQ (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:2949:15)
+    at async AdapterQQBot.sendMsg (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:3736:19)
+    at async bot.sendMsg (file:///root/Karin/node_modules/.pnpm/node-karin@1.18.0/node_modules/node-karin/dist/file-aAX1lz8l.mjs:13648:19)
+    at async Other.sendMsg (file:///root/Karin/node_modules/.pnpm/node-karin@1.18.0/node_modules/node-karin/dist/file-aAX1lz8l.mjs:13718:12)
+    at async sendToAllAdmin (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-icqq@1.8.3_@icqqjs+icqq@1.12.3/node_modules/@karinjs/adapter-icqq/dist/index.js:53:3)
+[12:00:29.184][INFO] [37m[Bot:102072123][39m [32mSend Proactive private[39m 2624367622: [156954710]账号下线:
+主动下线
+发送#QQ上线156954710 重新登陆
+[12:00:29.185][ERRO] [37m[Bot:102072123][39m 主动消息发送失败:[156954710]账号下线:
+主动下线
+发送#QQ上线156954710 重新登陆
+[12:00:29.185][ERRO] Error: [sendQQ] 私聊 peer 不是有效 openid: 2624367622。QQ 官方 Bot API 不使用 QQ 号/群号寻址，请让对方先给机器人发一条消息，从事件中获取其 openid 后填入配置
+    at assertOpenIdPeer (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:2739:8)
+    at sendQQ (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:2724:2)
+    at AdapterQQBot.sendMsg (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:3736:25)
+    at bot.sendMsg (file:///root/Karin/node_modules/.pnpm/node-karin@1.18.0/node_modules/node-karin/dist/file-aAX1lz8l.mjs:13648:39)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async Other.sendMsg (file:///root/Karin/node_modules/.pnpm/node-karin@1.18.0/node_modules/node-karin/dist/file-aAX1lz8l.mjs:13718:12)
+    at async sendToAllAdmin (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-icqq@1.8.3_@icqqjs+icqq@1.12.3/node_modules/@karinjs/adapter-icqq/dist/index.js:53:3)
+[12:00:29.186][INFO] [37m[Bot:102072123][39m [32mSend Proactive private[39m 2066855608: [156954710]账号下线:
+主动下线
+发送#QQ上线156954710 重新登陆
+[12:00:29.186][ERRO] [37m[Bot:102072123][39m 主动消息发送失败:[156954710]账号下线:
+主动下线
+发送#QQ上线156954710 重新登陆
+[12:00:29.186][ERRO] Error: [sendQQ] 私聊 peer 不是有效 openid: 2066855608。QQ 官方 Bot API 不使用 QQ 号/群号寻址，请让对方先给机器人发一条消息，从事件中获取其 openid 后填入配置
+    at assertOpenIdPeer (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:2739:8)
+    at sendQQ (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:2724:2)
+    at AdapterQQBot.sendMsg (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:3736:25)
+    at bot.sendMsg (file:///root/Karin/node_modules/.pnpm/node-karin@1.18.0/node_modules/node-karin/dist/file-aAX1lz8l.mjs:13648:39)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async Other.sendMsg (file:///root/Karin/node_modules/.pnpm/node-karin@1.18.0/node_modules/node-karin/dist/file-aAX1lz8l.mjs:13718:12)
+    at async sendToAllAdmin (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-icqq@1.8.3_@icqqjs+icqq@1.12.3/node_modules/@karinjs/adapter-icqq/dist/index.js:53:3)
+[12:00:29.187][INFO] [37m[Bot:102072123][39m [32mSend Proactive private[39m 1129317309: [156954710]账号下线:
+主动下线
+发送#QQ上线156954710 重新登陆
+[12:00:29.187][ERRO] [37m[Bot:102072123][39m 主动消息发送失败:[156954710]账号下线:
+主动下线
+发送#QQ上线156954710 重新登陆
+[12:00:29.187][ERRO] Error: [sendQQ] 私聊 peer 不是有效 openid: 1129317309。QQ 官方 Bot API 不使用 QQ 号/群号寻址，请让对方先给机器人发一条消息，从事件中获取其 openid 后填入配置
+    at assertOpenIdPeer (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:2739:8)
+    at sendQQ (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:2724:2)
+    at AdapterQQBot.sendMsg (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:3736:25)
+    at bot.sendMsg (file:///root/Karin/node_modules/.pnpm/node-karin@1.18.0/node_modules/node-karin/dist/file-aAX1lz8l.mjs:13648:39)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async Other.sendMsg (file:///root/Karin/node_modules/.pnpm/node-karin@1.18.0/node_modules/node-karin/dist/file-aAX1lz8l.mjs:13718:12)
+    at async sendToAllAdmin (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-icqq@1.8.3_@icqqjs+icqq@1.12.3/node_modules/@karinjs/adapter-icqq/dist/index.js:53:3)
+[12:00:29.188][INFO] [37m[Bot:102072123][39m [32mSend Proactive private[39m 3650502250: [156954710]账号下线:
+主动下线
+发送#QQ上线156954710 重新登陆
+[12:00:29.189][ERRO] [37m[Bot:102072123][39m 主动消息发送失败:[156954710]账号下线:
+主动下线
+发送#QQ上线156954710 重新登陆
+[12:00:29.189][ERRO] Error: [sendQQ] 私聊 peer 不是有效 openid: 3650502250。QQ 官方 Bot API 不使用 QQ 号/群号寻址，请让对方先给机器人发一条消息，从事件中获取其 openid 后填入配置
+    at assertOpenIdPeer (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:2739:8)
+    at sendQQ (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:2724:2)
+    at AdapterQQBot.sendMsg (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:3736:25)
+    at bot.sendMsg (file:///root/Karin/node_modules/.pnpm/node-karin@1.18.0/node_modules/node-karin/dist/file-aAX1lz8l.mjs:13648:39)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async Other.sendMsg (file:///root/Karin/node_modules/.pnpm/node-karin@1.18.0/node_modules/node-karin/dist/file-aAX1lz8l.mjs:13718:12)
+    at async sendToAllAdmin (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-icqq@1.8.3_@icqqjs+icqq@1.12.3/node_modules/@karinjs/adapter-icqq/dist/index.js:53:3)
+[12:00:29.189][INFO] [37m[Bot:102072123][39m [32mSend Proactive private[39m 289732555: [156954710]账号下线:
+主动下线
+发送#QQ上线156954710 重新登陆
+[12:00:29.190][ERRO] [37m[Bot:102072123][39m 主动消息发送失败:[156954710]账号下线:
+主动下线
+发送#QQ上线156954710 重新登陆
+[12:00:29.190][ERRO] Error: [sendQQ] 私聊 peer 不是有效 openid: 289732555。QQ 官方 Bot API 不使用 QQ 号/群号寻址，请让对方先给机器人发一条消息，从事件中获取其 openid 后填入配置
+    at assertOpenIdPeer (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:2739:8)
+    at sendQQ (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:2724:2)
+    at AdapterQQBot.sendMsg (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:3736:25)
+    at bot.sendMsg (file:///root/Karin/node_modules/.pnpm/node-karin@1.18.0/node_modules/node-karin/dist/file-aAX1lz8l.mjs:13648:39)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async Other.sendMsg (file:///root/Karin/node_modules/.pnpm/node-karin@1.18.0/node_modules/node-karin/dist/file-aAX1lz8l.mjs:13718:12)
+    at async sendToAllAdmin (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-icqq@1.8.3_@icqqjs+icqq@1.12.3/node_modules/@karinjs/adapter-icqq/dist/index.js:53:3)
+[12:00:29.191][INFO] [37m[Bot:102072123][39m [32mSend Proactive private[39m 1072411694: [156954710]账号下线:
+主动下线
+发送#QQ上线156954710 重新登陆
+[12:00:29.191][ERRO] [37m[Bot:102072123][39m 主动消息发送失败:[156954710]账号下线:
+主动下线
+发送#QQ上线156954710 重新登陆
+[12:00:29.191][ERRO] Error: [sendQQ] 私聊 peer 不是有效 openid: 1072411694。QQ 官方 Bot API 不使用 QQ 号/群号寻址，请让对方先给机器人发一条消息，从事件中获取其 openid 后填入配置
+    at assertOpenIdPeer (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:2739:8)
+    at sendQQ (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:2724:2)
+    at AdapterQQBot.sendMsg (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:3736:25)
+    at bot.sendMsg (file:///root/Karin/node_modules/.pnpm/node-karin@1.18.0/node_modules/node-karin/dist/file-aAX1lz8l.mjs:13648:39)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async Other.sendMsg (file:///root/Karin/node_modules/.pnpm/node-karin@1.18.0/node_modules/node-karin/dist/file-aAX1lz8l.mjs:13718:12)
+    at async sendToAllAdmin (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-icqq@1.8.3_@icqqjs+icqq@1.12.3/node_modules/@karinjs/adapter-icqq/dist/index.js:53:3)
+[12:00:29.192][INFO] [37m[Bot:102072123][39m [32mSend Proactive private[39m 20782972: [156954710]账号下线:
+主动下线
+发送#QQ上线156954710 重新登陆
+[12:00:29.192][ERRO] [37m[Bot:102072123][39m 主动消息发送失败:[156954710]账号下线:
+主动下线
+发送#QQ上线156954710 重新登陆
+[12:00:29.192][ERRO] Error: [sendQQ] 私聊 peer 不是有效 openid: 20782972。QQ 官方 Bot API 不使用 QQ 号/群号寻址，请让对方先给机器人发一条消息，从事件中获取其 openid 后填入配置
+    at assertOpenIdPeer (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:2739:8)
+    at sendQQ (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:2724:2)
+    at AdapterQQBot.sendMsg (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:3736:25)
+    at bot.sendMsg (file:///root/Karin/node_modules/.pnpm/node-karin@1.18.0/node_modules/node-karin/dist/file-aAX1lz8l.mjs:13648:39)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async Other.sendMsg (file:///root/Karin/node_modules/.pnpm/node-karin@1.18.0/node_modules/node-karin/dist/file-aAX1lz8l.mjs:13718:12)
+    at async sendToAllAdmin (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-icqq@1.8.3_@icqqjs+icqq@1.12.3/node_modules/@karinjs/adapter-icqq/dist/index.js:53:3)
+[12:00:29.193][INFO] [37m[Bot:102072123][39m [32mSend Proactive private[39m 1BC21C897E3E3CA8B920BB8C3A78872F: [156954710]账号下线:
+主动下线
+发送#QQ上线156954710 重新登陆
+[12:00:29.478][ERRO] [37m[Bot:102072123][39m 主动消息发送失败:[156954710]账号下线:
+主动下线
+发送#QQ上线156954710 重新登陆
+[12:00:29.479][ERRO] Error: [axios] 请求失败
+请求路径: /v2/users/1BC21C897E3E3CA8B920BB8C3A78872F/messages
+请求数据: {"msg_type":2,"markdown":{"content":"[156954710]账号下线:\n主动下线\n发送#QQ上线156954710 重新登陆"}}
+错误详情: [HTTP 400] | [Code 40011028] | 请求的资源不存在(用户/群已注销)
+TraceID: bd42846095b1a46be19747aa0c95122e
+响应数据: {"message":"请求的资源不存在(用户/群已注销)","code":11255,"err_code":40011028,"trace_id":"bd42846095b1a46be19747aa0c95122e"}
+    at formatError (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:503:10)
+    at MessagesApi.post (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:546:10)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async sendQQWithEventFallback (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:2969:10)
+    at async flushQQ (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:2949:15)
+    at async AdapterQQBot.sendMsg (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:3736:19)
+    at async bot.sendMsg (file:///root/Karin/node_modules/.pnpm/node-karin@1.18.0/node_modules/node-karin/dist/file-aAX1lz8l.mjs:13648:19)
+    at async Other.sendMsg (file:///root/Karin/node_modules/.pnpm/node-karin@1.18.0/node_modules/node-karin/dist/file-aAX1lz8l.mjs:13718:12)
+    at async sendToAllAdmin (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-icqq@1.8.3_@icqqjs+icqq@1.12.3/node_modules/@karinjs/adapter-icqq/dist/index.js:53:3)
+[12:00:29.480][INFO] [37m[Bot:102072123][39m [32mSend Proactive private[39m 1FF5F597CD8F6FD557F1E60A885175D5: [156954710]账号下线:
+主动下线
+发送#QQ上线156954710 重新登陆
+[12:00:29.749][ERRO] [37m[Bot:102072123][39m 主动消息发送失败:[156954710]账号下线:
+主动下线
+发送#QQ上线156954710 重新登陆
+[12:00:29.749][ERRO] Error: [axios] 请求失败
+请求路径: /v2/users/1FF5F597CD8F6FD557F1E60A885175D5/messages
+请求数据: {"msg_type":2,"markdown":{"content":"[156954710]账号下线:\n主动下线\n发送#QQ上线156954710 重新登陆"}}
+错误详情: [HTTP 400] | [Code 40011028] | 请求的资源不存在(用户/群已注销)
+TraceID: 3815d9cf847f9efc98810be22ec1cbd3
+响应数据: {"message":"请求的资源不存在(用户/群已注销)","code":11255,"err_code":40011028,"trace_id":"3815d9cf847f9efc98810be22ec1cbd3"}
+    at formatError (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:503:10)
+    at MessagesApi.post (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:546:10)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async sendQQWithEventFallback (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:2969:10)
+    at async flushQQ (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:2949:15)
+    at async AdapterQQBot.sendMsg (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:3736:19)
+    at async bot.sendMsg (file:///root/Karin/node_modules/.pnpm/node-karin@1.18.0/node_modules/node-karin/dist/file-aAX1lz8l.mjs:13648:19)
+    at async Other.sendMsg (file:///root/Karin/node_modules/.pnpm/node-karin@1.18.0/node_modules/node-karin/dist/file-aAX1lz8l.mjs:13718:12)
+    at async sendToAllAdmin (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-icqq@1.8.3_@icqqjs+icqq@1.12.3/node_modules/@karinjs/adapter-icqq/dist/index.js:53:3)
+[12:00:29.750][INFO] [37m[Bot:102072123][39m [32mSend Proactive private[39m 6A3EC3F4BAC99FD37AC8E37AC75403FA: [156954710]账号下线:
+主动下线
+发送#QQ上线156954710 重新登陆
+[12:00:30.087][ERRO] [37m[Bot:102072123][39m 主动消息发送失败:[156954710]账号下线:
+主动下线
+发送#QQ上线156954710 重新登陆
+[12:00:30.092][ERRO] Error: [axios] 请求失败
+请求路径: /v2/users/6A3EC3F4BAC99FD37AC8E37AC75403FA/messages
+请求数据: {"msg_type":2,"markdown":{"content":"[156954710]账号下线:\n主动下线\n发送#QQ上线156954710 重新登陆"}}
+错误详情: [HTTP 400] | [Code 40011028] | 请求的资源不存在(用户/群已注销)
+TraceID: ef18dc2e52c5d073a3f8a8495fa1404d
+响应数据: {"message":"请求的资源不存在(用户/群已注销)","code":11255,"err_code":40011028,"trace_id":"ef18dc2e52c5d073a3f8a8495fa1404d"}
+    at formatError (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:503:10)
+    at MessagesApi.post (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:546:10)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async sendQQWithEventFallback (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:2969:10)
+    at async flushQQ (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:2949:15)
+    at async AdapterQQBot.sendMsg (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:3736:19)
+    at async bot.sendMsg (file:///root/Karin/node_modules/.pnpm/node-karin@1.18.0/node_modules/node-karin/dist/file-aAX1lz8l.mjs:13648:19)
+    at async Other.sendMsg (file:///root/Karin/node_modules/.pnpm/node-karin@1.18.0/node_modules/node-karin/dist/file-aAX1lz8l.mjs:13718:12)
+    at async sendToAllAdmin (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-icqq@1.8.3_@icqqjs+icqq@1.12.3/node_modules/@karinjs/adapter-icqq/dist/index.js:53:3)
+[12:00:30.097][INFO] [37m[Bot:102072123][39m [32mSend Proactive private[39m 3369906077: [156954710]账号下线:
+主动下线
+发送#QQ上线156954710 重新登陆
+[12:00:30.098][ERRO] [37m[Bot:102072123][39m 主动消息发送失败:[156954710]账号下线:
+主动下线
+发送#QQ上线156954710 重新登陆
+[12:00:30.099][ERRO] Error: [sendQQ] 私聊 peer 不是有效 openid: 3369906077。QQ 官方 Bot API 不使用 QQ 号/群号寻址，请让对方先给机器人发一条消息，从事件中获取其 openid 后填入配置
+    at assertOpenIdPeer (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:2739:8)
+    at sendQQ (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:2724:2)
+    at AdapterQQBot.sendMsg (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:3736:25)
+    at bot.sendMsg (file:///root/Karin/node_modules/.pnpm/node-karin@1.18.0/node_modules/node-karin/dist/file-aAX1lz8l.mjs:13648:39)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async Other.sendMsg (file:///root/Karin/node_modules/.pnpm/node-karin@1.18.0/node_modules/node-karin/dist/file-aAX1lz8l.mjs:13718:12)
+    at async sendToAllAdmin (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-icqq@1.8.3_@icqqjs+icqq@1.12.3/node_modules/@karinjs/adapter-icqq/dist/index.js:53:3)
+[12:00:30.099][INFO] [37m[Bot:102072123][39m [32mSend Proactive private[39m F6F535EE5FBB38E72AF6FC5A96A93AB2: [156954710]账号下线:
+主动下线
+发送#QQ上线156954710 重新登陆
+[12:00:31.204][ERRO] [37m[Bot:102072123][39m 主动消息发送失败:[156954710]账号下线:
+主动下线
+发送#QQ上线156954710 重新登陆
+[12:00:31.205][ERRO] Error: [axios] 请求失败
+请求路径: /v2/users/F6F535EE5FBB38E72AF6FC5A96A93AB2/messages
+请求数据: {"msg_type":2,"markdown":{"content":"[156954710]账号下线:\n主动下线\n发送#QQ上线156954710 重新登陆"}}
+错误详情: [HTTP 400] | [Code 40054004] | 消息发送失败, 无好友关系
+TraceID: 52bb5a9fdeade37292c85a8e7bc4b89e
+响应数据: {"message":"消息发送失败, 无好友关系","code":40054004,"err_code":40054004,"trace_id":"52bb5a9fdeade37292c85a8e7bc4b89e"}
+    at formatError (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:503:10)
+    at MessagesApi.post (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:546:10)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async sendQQWithEventFallback (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:2969:10)
+    at async flushQQ (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:2949:15)
+    at async AdapterQQBot.sendMsg (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:3736:19)
+    at async bot.sendMsg (file:///root/Karin/node_modules/.pnpm/node-karin@1.18.0/node_modules/node-karin/dist/file-aAX1lz8l.mjs:13648:19)
+    at async Other.sendMsg (file:///root/Karin/node_modules/.pnpm/node-karin@1.18.0/node_modules/node-karin/dist/file-aAX1lz8l.mjs:13718:12)
+    at async sendToAllAdmin (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-icqq@1.8.3_@icqqjs+icqq@1.12.3/node_modules/@karinjs/adapter-icqq/dist/index.js:53:3)
+[12:00:31.212][INFO] [37m[Bot:102072123][39m [32mSend Proactive private[39m D46F949F469D74B7A911DBDD58988B85: [156954710]账号下线:
+主动下线
+发送#QQ上线156954710 重新登陆
+[12:00:32.348][ERRO] [37m[Bot:102072123][39m 主动消息发送失败:[156954710]账号下线:
+主动下线
+发送#QQ上线156954710 重新登陆
+[12:00:32.349][ERRO] Error: [axios] 请求失败
+请求路径: /v2/users/D46F949F469D74B7A911DBDD58988B85/messages
+请求数据: {"msg_type":2,"markdown":{"content":"[156954710]账号下线:\n主动下线\n发送#QQ上线156954710 重新登陆"}}
+错误详情: [HTTP 400] | [Code 40054004] | 消息发送失败, 无好友关系
+TraceID: f603e314a725fc9e0d1787739d2da949
+响应数据: {"message":"消息发送失败, 无好友关系","code":40054004,"err_code":40054004,"trace_id":"f603e314a725fc9e0d1787739d2da949"}
+    at formatError (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:503:10)
+    at MessagesApi.post (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:546:10)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async sendQQWithEventFallback (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:2969:10)
+    at async flushQQ (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:2949:15)
+    at async AdapterQQBot.sendMsg (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:3736:19)
+    at async bot.sendMsg (file:///root/Karin/node_modules/.pnpm/node-karin@1.18.0/node_modules/node-karin/dist/file-aAX1lz8l.mjs:13648:19)
+    at async Other.sendMsg (file:///root/Karin/node_modules/.pnpm/node-karin@1.18.0/node_modules/node-karin/dist/file-aAX1lz8l.mjs:13718:12)
+    at async sendToAllAdmin (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-icqq@1.8.3_@icqqjs+icqq@1.12.3/node_modules/@karinjs/adapter-icqq/dist/index.js:53:3)
+[12:00:32.350][INFO] [37m[Bot:102072123][39m [32mSend Proactive private[39m 102072123@3E2E80F8D36219896AA5C0A9643F4D84: [156954710]账号下线:
+主动下线
+发送#QQ上线156954710 重新登陆
+[12:00:32.578][ERRO] [37m[Bot:102072123][39m 主动消息发送失败:[156954710]账号下线:
+主动下线
+发送#QQ上线156954710 重新登陆
+[12:00:32.579][ERRO] Error: [axios] 请求失败
+请求路径: /v2/users/102072123@3E2E80F8D36219896AA5C0A9643F4D84/messages
+请求数据: {"msg_type":2,"markdown":{"content":"[156954710]账号下线:\n主动下线\n发送#QQ上线156954710 重新登陆"}}
+错误详情: [HTTP 404] 未找到 API | [Code 40011036] | 请求Query参数user_id无效
+TraceID: 7b46d4193bcde9cd2a2d5176c72f8815
+响应数据: {"message":"请求Query参数user_id无效","code":11321,"err_code":40011036,"trace_id":"7b46d4193bcde9cd2a2d5176c72f8815"}
+    at formatError (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:503:10)
+    at MessagesApi.post (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:546:10)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async sendQQWithEventFallback (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:2969:10)
+    at async flushQQ (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:2949:15)
+    at async AdapterQQBot.sendMsg (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:3736:19)
+    at async bot.sendMsg (file:///root/Karin/node_modules/.pnpm/node-karin@1.18.0/node_modules/node-karin/dist/file-aAX1lz8l.mjs:13648:19)
+    at async Other.sendMsg (file:///root/Karin/node_modules/.pnpm/node-karin@1.18.0/node_modules/node-karin/dist/file-aAX1lz8l.mjs:13718:12)
+    at async sendToAllAdmin (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-icqq@1.8.3_@icqqjs+icqq@1.12.3/node_modules/@karinjs/adapter-icqq/dist/index.js:53:3)
+[12:00:32.580][INFO] [37m[Bot:102072123][39m [32mSend Proactive private[39m 76BF5C1D780F8BB7E2000CB224FEDB8E: [156954710]账号下线:
+主动下线
+发送#QQ上线156954710 重新登陆
+[12:00:33.706][ERRO] [37m[Bot:102072123][39m 主动消息发送失败:[156954710]账号下线:
+主动下线
+发送#QQ上线156954710 重新登陆
+[12:00:33.706][ERRO] Error: [axios] 请求失败
+请求路径: /v2/users/76BF5C1D780F8BB7E2000CB224FEDB8E/messages
+请求数据: {"msg_type":2,"markdown":{"content":"[156954710]账号下线:\n主动下线\n发送#QQ上线156954710 重新登陆"}}
+错误详情: [HTTP 400] | [Code 40054004] | 消息发送失败, 无好友关系
+TraceID: 22bf0a06a87ad316a4cb56634626e33a
+响应数据: {"message":"消息发送失败, 无好友关系","code":40054004,"err_code":40054004,"trace_id":"22bf0a06a87ad316a4cb56634626e33a"}
+    at formatError (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:503:10)
+    at MessagesApi.post (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:546:10)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async sendQQWithEventFallback (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:2969:10)
+    at async flushQQ (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:2949:15)
+    at async AdapterQQBot.sendMsg (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-qqbot@3.5.0/node_modules/@karinjs/adapter-qqbot/dist/index.js:3736:19)
+    at async bot.sendMsg (file:///root/Karin/node_modules/.pnpm/node-karin@1.18.0/node_modules/node-karin/dist/file-aAX1lz8l.mjs:13648:19)
+    at async Other.sendMsg (file:///root/Karin/node_modules/.pnpm/node-karin@1.18.0/node_modules/node-karin/dist/file-aAX1lz8l.mjs:13718:12)
+    at async sendToAllAdmin (file:///root/Karin/node_modules/.pnpm/@karinjs+adapter-icqq@1.8.3_@icqqjs+icqq@1.12.3/node_modules/@karinjs/adapter-icqq/dist/index.js:53:3)
+[12:00:38.512][INFO] [37m[Bot:156954710][39m 登录成功~
+[12:00:39.513][INFO] [37m[Bot:156954710][39m [32m[registerBot][39m[ICQQ]: 请输入文本 
+[12:00:50.295][INFO] [37m[Bot:156954710][39m 群消息: [554593924-2339890945(χ)] [image:https://multimedia.nt.qq.com.cn/download?appid=1407&fileid=EhRnIT7lJU9BRkedcoEe2CPnmT2RKxjlOCD_CiimudX3-ceYAzIEcHJvZFCAvaMBWhAIr9P0ifrKcslKMDAIwUszegLq8IIBAmd6&rkey=CAMSMByNnMwFG26Tu84-P17dxrFIz3ipZzx5qfV1HUG7Xer9kQK2QiIzBo8oJBo4i0tHHQ&spec=0]
+[12:02:50.397][INFO] [37m[Bot:156954710][39m 群消息: [850541480-2794902431(瑜笙)] 3
+[12:02:50.643][INFO] [37m[Bot:102072123][39m 群消息: [413937E839C1ACA043AC7CD29988A618-E5A8CB578E1F20EAC370C04CD7902477(三叶)] 3
+[12:03:10.664][INFO] [37m[Bot:156954710][39m 群消息: [940422990-2146459719(sakura小汐)] [longmsg:Ndn39YpIftlaonrPpyUe27a3ughEIF6YzYZ9lXx44DulO+G1AUiGNIZhoMEbIWtM][image:https://multimedia.nt.qq.com.cn/download?appid=1407&fileid=EhRkxn9u4fKVoSkp1B7lU-K7hEu5Nhidqh8g_wooufjRuvrHmAMyBHByb2RQgL2jAVoQ-gWj33efeT229O7ONVunH3oC70qCAQJneg&rkey=CAMSMByNnMwFG26Tu84-P17dxrFIz3ipZzx5qfV1HUG7Xer9kQK2QiIzBo8oJBo4i0tHHQ&spec=0]
+[12:03:10.915][INFO] [37m[Bot:102072123][39m 群消息: [896309DE07B77E415F8BA810FEDBDB71-C6AECC9D88A1D897B253188AC70C48A9(冷雨若汐)] [image:https://multimedia.nt.qq.com.cn/download?appid=1407&fileid=EhRkxn9u4fKVoSkp1B7lU-K7hEu5Nhidqh8g_wooufjRuvrHmAMyBHByb2RQgL2jAVoQ-gWj33efeT229O7ONVunH3oC70qCAQJneg&rkey=CAMSOLgthq-6lGU_fMSS1B5CJoqggXQn340Kcc01s4Fj_BiaSAH_WtDvQ5tlie7_406AwaEySB61JwF8&spec=0]
+[12:03:11.025][INFO] [37m[Bot:102072123][39m 群消息: [896309DE07B77E415F8BA810FEDBDB71-C6AECC9D88A1D897B253188AC70C48A9(冷雨若汐)] [video:https://multimedia.nt.qq.com.cn/download?appid=1415&format=origin&orgfmt=t265&spec=0&rkey=CAISqAGKPkFJeHAjcl3kQ1QfOAsYlKlvhvf0Qkko1VGTBEiOfESVxoVRdwggZfhVkysf9a5TXtvsaNeGdgcxbMz3UkTOwGXuuwUmR7EoiWMgVfynvxisCmGsGKcZeOW48RJVko6k_yMDS6kxT7a8F_7crkgrWZRIzPvoZcJPhLpZ9HEdYbLf-1RUhKY6Okr2kqs4HIFKj91fl9MtEzdaarXL6CUM8TileSYJId8]
+[12:03:11.364][INFO] [37m[Bot:102072123][39m 群消息: [896309DE07B77E415F8BA810FEDBDB71-C6AECC9D88A1D897B253188AC70C48A9(冷雨若汐)] [video:https://multimedia.nt.qq.com.cn/download?appid=1415&format=origin&orgfmt=t265&spec=0&rkey=CAISqAGKPkFJeHAjcl3kQ1QfOAsYokAmuWWU-7G2AJIUmhlFBan1ZV7ldT47XWJBE8bQ2m6WZ4oN7ept-Rjy31dT59zbZ9UpiNmj5tLFLsQloRs-RGfpLqMbZu6kKAlSAAjKT5779PGZkaRXKiplfaMQU-4MgkOwvGYQjcYFMgdVGKh6g8epzXGSbWlpjqwDwkC4knPrE00O2l4JXsMXPlukncMAD2E_79qj5NE]
+[12:03:11.571][ERRO] ApiRejection { code: -5101015, message: '获取视频下载地址失败' } Promise {
+  <rejected> ApiRejection { code: -5101015, message: '获取视频下载地址失败' }
+}
+[12:03:12.198][ERRO] ApiRejection { code: -5101015, message: '获取视频下载地址失败' } Promise {
+  <rejected> ApiRejection { code: -5101015, message: '获取视频下载地址失败' }
+}
+[12:03:31.284][INFO] [37m[Bot:156954710][39m 群消息: [940422990-2146459719(sakura小汐)] 偷外卖的
+[12:03:31.608][INFO] [37m[Bot:102072123][39m 群消息: [896309DE07B77E415F8BA810FEDBDB71-C6AECC9D88A1D897B253188AC70C48A9(冷雨若汐)] 偷外卖的
+[12:04:02.639][INFO] [37m[Bot:156954710][39m 群消息: [517144547-3940571352(，)] 🟢 忘本随口一说（啥子qsyh…） · 王者已上线
+[12:05:19.648][INFO] [37m[Bot:156954710][39m 群消息: [517144547-3065737952(啥子qsyhh)] [reply:HtL/481d+RIAD4iBef2uP2saIicB][at:3445487890] 闲的
+[12:05:40.548][INFO] [37m[Bot:156954710][39m 群消息: [517144547-3445487890(小萝莉)] [reply:HtL/47a7cuAAD4iJPrbYxWsaJP8B][at:3065737952] 还不是你们爆破的
+[12:05:52.692][INFO] [37m[Bot:156954710][39m 群消息: [517144547-3445487890(小萝莉)] 不然我也不会强制2fa
+[12:06:36.572][INFO] [37m[Bot:156954710][39m 群消息: [554593924-3242446098(ᴮᴼᵀ)] 米游社推送：原神、未定事件簿、崩坏星穹铁道 资讯/公告 共4条
+1. https://www.miyoushe.com/ys/article/80153032
+2. https://www.miyoushe.com/ys/article/80153026
+3. https://www.miyoushe.com/wd/article/80153031
+4. https://www.miyoushe.com/sr/article/80153030
+[image:https://multimedia.nt.qq.com.cn/download?appid=1407&fileid=EhS9QfcyuG40wn0KdfdV-hYHgJ4MpxiOkiMg_woou4yRm_vHmAMyBHByb2RQgL2jAVoQv9UBBvDyGnc7oEsbrQlKL3oCFEqCAQJneg&rkey=CAMSMByNnMwFG26Tu84-P17dxrFIz3ipZzx5qfV1HUG7Xer9kQK2QiIzBo8oJBo4i0tHHQ&spec=0][longmsg:X243DIS/iEndgX73/PGTpti/tGkLpjAwyWAXpP/PNiy+zcIRoLWiGFcPmIOEZyQO]
+[12:07:44.902][INFO] [37m[Bot:156954710][39m 群消息: [517144547-1522090877(情色与黄话)] 都怪02
+[12:09:32.267][INFO] [37m[Bot:156954710][39m 群消息: [795874649-3431725807(偷学弟苦茶被黑皮体育生达斯)] [longmsg:jbqIzZTRjyKuWX3/WLO7aNdD9Ifwx0fWcS82zLC3ojr8JpcARy9k449nHZzcfffP][image:https://multimedia.nt.qq.com.cn/download?appid=1407&fileid=EhT95NCnUnbLyljTcAafgToyoZgYchikiQsg_wooouyr8PvHmAMyBHByb2RQgL2jAVoQlAeE3DxS9uxe820RQEsxL3oCKvuCAQJneg&rkey=CAMSMByNnMwFG26Tu84-P17dxrFIz3ipZzx5qfV1HUG7Xer9kQK2QiIzBo8oJBo4i0tHHQ&spec=0]

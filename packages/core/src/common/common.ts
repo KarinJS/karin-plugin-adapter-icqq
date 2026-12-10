@@ -1,4 +1,4 @@
-import karin, { config, logger } from 'node-karin'
+import karin, { config, contactFriend, logger, segment } from 'node-karin'
 import lodash from 'node-karin/lodash'
 import moment from 'node-karin/moment'
 
@@ -34,19 +34,22 @@ class Common {
  * 随机一个Bot给全部主人、管理员发送消息
  * @param message 消息内容
  */
-export const sendToAllAdmin = async (message: Parameters<typeof karin.sendMsg>[2]
-) => {
+export const sendToAllAdmin = async (message: string) => {
   const Botlist = karin.getAllBotID()
   const data = Botlist.filter(item => item !== 'console')
   const BotId = data[Math.floor(Math.random() * data.length)]
   const MasterList = [...config.master(), ...config.admin()]
   // 标准输入直接用logger发
   logger.info(message)
-  if (!BotId) return false
-  for (const id of MasterList) {
+  if (!BotId) return true
+  const bot = karin.getBot(BotId)
+  if (!bot) return true
+  const Friends = await bot?.getFriendList()
+  if (!Friends) return true
+  const list = Friends.filter(i => MasterList.includes(i.userId))
+  for (const id of list) {
     try {
-      const contact = karin.contactFriend(id)
-      await karin.sendMsg(BotId, contact, message)
+      await bot.sendMsg(karin.contactFriend(id.userId), [segment.text(message)])
     } catch (error) {
       logger.bot('info', BotId, `[${id}] 发送主动消息失败:`)
       logger.error(error)

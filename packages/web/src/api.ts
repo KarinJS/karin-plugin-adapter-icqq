@@ -183,3 +183,11 @@ export function submitVerificationSms (qq: number, code: string): Promise<Verifi
     body: { qq, code }
   })
 }
+
+/** 在官方页面完成验证后，重新上线账号继续登录 */
+export function completeVerification (qq: number): Promise<RuntimeMutationResult> {
+  return request<RuntimeMutationResult>('/accounts/verification/complete', {
+    method: 'POST',
+    body: { qq }
+  })
+}

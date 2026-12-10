@@ -239,6 +239,33 @@ export function initServer (): void {
     }
   }))
 
+  /**
+   * 在官方验证页面完成验证后，重新上线账号继续登录。
+   * 等价于手动先下线再上线，但由页面一步完成。
+   */
+  router.post('/accounts/verification/complete', handle(async (req, res) => {
+    const qq = parseQQ((req.body as { qq?: unknown })?.qq)
+    if (!qq) {
+      createBadRequestResponse(res, '缺少要验证的 QQ 号')
+      return
+    }
+
+    const account = findAccount({ qq })
+    if (!account) {
+      createNotFoundResponse(res, '账号不存在')
+      return
+    }
+    if (account.enable === false) {
+      createBadRequestResponse(res, '该账号已停用，请先启用账号')
+      return
+    }
+
+    const { signApiAddr } = getAccountsPayload()
+    await stopAccount(qq, '完成验证后重新登录')
+    const info = startAccount(account, getIcqqVersion(), signApiAddr)
+    createSuccessResponse(res, { qq, ...info }, `账号 ${qq} 正在重新登录`)
+  }))
+
   router.use((error: Error & { status?: number }, _req: Request, res: Response, _next: NextFunction) => {
     logger.error('[ICQQ Adapter] API 未捕获异常', error)
     if (res.headersSent) return

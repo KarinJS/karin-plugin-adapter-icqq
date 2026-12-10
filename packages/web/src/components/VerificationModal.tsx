@@ -16,7 +16,13 @@ import {
   ShieldCheck,
   Smartphone
 } from 'lucide-react'
-import { renewVerification, sendVerificationSms, submitVerificationSms } from '../api'
+import {
+  completeVerification,
+  renewVerification,
+  sendVerificationSms,
+  submitVerificationSms
+} from '../api'
+import { isMobileDevice, openOfficialUrl } from '../deepLink'
 import type { Account, Verification } from '../types'
 
 interface VerificationModalProps {
@@ -45,7 +51,7 @@ function isActive (verification: Verification | undefined): boolean {
 export function VerificationModal ({ account, open, onOpenChange, onRefresh }: VerificationModalProps) {
   const verification = account?.verification
   const [smsCode, setSmsCode] = useState('')
-  const [busy, setBusy] = useState<'renew' | 'send' | 'submit' | null>(null)
+  const [busy, setBusy] = useState<'renew' | 'send' | 'submit' | 'complete' | null>(null)
   const [frameLoading, setFrameLoading] = useState(true)
 
   useEffect(() => {
@@ -100,6 +106,20 @@ export function VerificationModal ({ account, open, onOpenChange, onRefresh }: V
     }
   }
 
+  const complete = async (): Promise<void> => {
+    if (!account) return
+    setBusy('complete')
+    try {
+      await completeVerification(account.qq)
+      toast.success('已重新发起登录，请稍候')
+      await onRefresh()
+    } catch (error) {
+      toast.danger(error instanceof Error ? error.message : '重新上线失败')
+    } finally {
+      setBusy(null)
+    }
+  }
+
   const title = verification
     ? verification.type === 'device' && !verification.canSms
       ? '完成登录保护验证'
@@ -113,6 +133,11 @@ export function VerificationModal ({ account, open, onOpenChange, onRefresh }: V
   const active = isActive(verification)
   const finished = verification?.status === 'solved' || verification?.status === 'approved'
   const canRetry = Boolean(verification?.canRetry)
+  const mobile = isMobileDevice()
+  const canComplete = Boolean(
+    verification?.type === 'device' &&
+    ['pending', 'error'].includes(verification.status)
+  )
   const showSms = Boolean(
     verification &&
     verification.canSms &&
@@ -212,16 +237,61 @@ export function VerificationModal ({ account, open, onOpenChange, onRefresh }: V
               )}
 
               {showOfficialUrl && (
-                <div className="flex justify-end">
+                <div className="flex flex-col items-end gap-1">
                   <a
                     href={verification!.officialUrl!}
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-1 text-[11px] text-accent hover:underline"
+                    onClick={event => {
+                      /** 保留 Ctrl / Cmd / Shift 点击的新标签页行为 */
+                      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+                      event.preventDefault()
+                      openOfficialUrl(verification!.officialUrl!)
+                    }}
                   >
                     <ExternalLink className="size-3.5" />
-                    打开官方验证页面
+                    {mobile ? '用 QQ 打开官方验证页面' : '打开官方验证页面'}
                   </a>
+                  {mobile && (
+                    <span className="text-right text-[10px] leading-relaxed text-muted">
+                      会优先唤起 QQ；未安装 QQ 或打开失败时自动改用浏览器。
+                      <a
+                        href={verification!.officialUrl!}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="ml-1 text-accent hover:underline"
+                      >
+                        直接使用浏览器
+                      </a>
+                    </span>
+                  )}
+                </div>
+              )}
+
+              {canComplete && (
+                <div className="rounded-xl border border-success/20 bg-success/5 p-4">
+                  <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2 text-xs font-medium">
+                        <CheckCircle2 className="size-4 text-success" />
+                        已经在官方页面完成验证？
+                      </div>
+                      <p className="mt-1 text-[11px] leading-relaxed text-muted">
+                        点击按钮重新上线即可继续登录，不需要手动下线 / 上线。
+                      </p>
+                    </div>
+                    <Button
+                      size="sm"
+                      variant="primary"
+                      className="w-full shrink-0 sm:w-auto"
+                      isDisabled={busy !== null}
+                      onPress={complete}
+                    >
+                      {busy === 'complete' ? <Spinner size="sm" color="current" /> : <RefreshCw className="size-3.5" />}
+                      我已完成验证，重新上线
+                    </Button>
+                  </div>
                 </div>
               )}
 
@@ -341,8 +411,8 @@ export function VerificationModal ({ account, open, onOpenChange, onRefresh }: V
                 <p className="text-[11px] leading-relaxed text-muted">
                   {verification?.type === 'device'
                     ? verification.canSms
-                      ? '验证码提交后会自动继续登录，请不要重复提交；如果改用官方页面完成验证，需要重新上线账号。'
-                      : '在官方验证页面完成验证后，请重新上线账号以继续登录。'
+                      ? '验证码提交后会自动继续登录，请不要重复提交；如果改用官方页面完成验证，点击「我已完成验证，重新上线」即可继续。'
+                      : '在官方验证页面完成验证后，点击「我已完成验证，重新上线」即可继续登录，无需手动下线再上线。'
                     : '完成验证后结果会自动回传，请不要重复提交；如果页面长时间无响应，可以重新发起验证。'}
                 </p>
               )}
