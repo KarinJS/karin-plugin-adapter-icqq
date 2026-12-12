@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.8.4](https://github.com/KarinJS/karin-plugin-adapter-icqq/compare/adapter-icqq-v1.8.3...adapter-icqq-v1.8.4) (2026-12-10)
+
+
+### Bug Fixes
+
+* 优化下线通知以及过验证码 ([0ed7911](https://github.com/KarinJS/karin-plugin-adapter-icqq/commit/0ed7911bf6cee8c912943d8627ef5e5cec43b70f))
+
 ## [1.8.3](https://github.com/KarinJS/karin-plugin-adapter-icqq/compare/adapter-icqq-v1.8.2...adapter-icqq-v1.8.3) (2026-12-09)
 
 
