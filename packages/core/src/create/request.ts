@@ -8,9 +8,9 @@ import { AdapterICQQ } from '@/core'
  * @param bot - Bot实例
  */
 export const createRequest = (event:
-    | FriendRequestEvent
-    | GroupInviteEvent
-    | GroupRequestEvent, bot: AdapterICQQ) => {
+  | FriendRequestEvent
+  | GroupInviteEvent
+  | GroupRequestEvent, bot: AdapterICQQ) => {
   const time = event.time
   const userId = String(event.user_id)
   // 新好友申请
@@ -50,14 +50,14 @@ export const createRequest = (event:
         content: {
           applierId: userId,
           inviterId: !event.inviter_id ? '' : String(event.inviter_id),
-          reason: event.tips,
+          reason: event.comment,
           flag: event.flag,
           groupId
         }
       })
       return true
     } else
-    // 邀请Bot加群
+      // 邀请Bot加群
       if (event.sub_type === 'invite') {
         createGroupInviteRequest({
           bot,
