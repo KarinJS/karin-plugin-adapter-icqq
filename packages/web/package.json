@@ -1,6 +1,6 @@
 {
   "name": "@karinjs/adapter-icqq-web",
-  "version": "1.8.5",
+  "version": "1.8.6",
   "private": true,
   "description": "Account console for the ICQQ adapter",
   "type": "module",

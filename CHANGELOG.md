@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.8.6](https://github.com/KarinJS/karin-plugin-adapter-icqq/compare/adapter-icqq-v1.8.5...adapter-icqq-v1.8.6) (2026-12-30)
+
+
+### Bug Fixes
+
+* 修复戳一戳无法使用的问题 ([939f5ed](https://github.com/KarinJS/karin-plugin-adapter-icqq/commit/939f5ed35a18fd4b101b53a32dc18407c7a9f1b3))
+* 修复获取视频下载地址的问题 close [#76](https://github.com/KarinJS/karin-plugin-adapter-icqq/issues/76) ([1383b6f](https://github.com/KarinJS/karin-plugin-adapter-icqq/commit/1383b6fa35040bb80d890bf93dcbc628950816d9))
+
 ## [1.8.5](https://github.com/KarinJS/karin-plugin-adapter-icqq/compare/adapter-icqq-v1.8.4...adapter-icqq-v1.8.5) (2026-12-22)
 
 
