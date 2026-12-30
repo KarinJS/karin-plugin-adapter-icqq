@@ -177,14 +177,14 @@ export function clearVerification (qq: number, cancelRemote = false): void {
   sessions.delete(qq)
   session.disposed = true
   stopTimers(session)
-  if (cancelRemote) void cancelRemoteSession(session)
+  if (cancelRemote) cancelRemoteSession(session)
 }
 
 function schedule (session: VerificationSession, delayMs: number): void {
   if (session.disposed || sessions.get(session.qq) !== session) return
   session.timer = setTimeout(() => {
     session.timer = undefined
-    void pollSession(session)
+    pollSession(session)
   }, Math.max(250, delayMs))
 }
 
@@ -332,7 +332,6 @@ async function pollSession (session: VerificationSession): Promise<void> {
         return
       default:
         schedule(session, session.intervalMs)
-        return
     }
   } catch (error) {
     if (session.disposed || sessions.get(session.qq) !== session) return
@@ -362,7 +361,7 @@ export function beginVerification (
   bot: AdapterICQQ,
   options: { deviceInfo?: Record<string, string>, phone?: string } = {}
 ): VerificationView {
-  const qq = Number(bot.self_id)
+  const qq = Number(bot.selfId)
   clearVerification(qq, true)
 
   const canSms = type === 'device' && Boolean(options.phone)
@@ -397,7 +396,7 @@ export function beginVerification (
 
   sessions.set(qq, session)
   if (viaCaptcha) {
-    void createSession(session)
+    createSession(session)
   } else {
     logger.info(`[ICQQ Adapter] 账号 ${qq} 等待${typeLabels[type]}，${canSms ? '请使用短信验证码完成' : '请打开官方验证页面完成'}`)
   }
