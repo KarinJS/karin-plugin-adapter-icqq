@@ -72,7 +72,7 @@ export class AdapterICQQ extends AdapterBase implements AdapterType {
   async init (bot: CfgType, e?: Message) {
     const login = new Login(e)
     this.super.on('system.online', () => {
-      clearVerification(Number(this.self_id), true)
+      clearVerification(Number(this.selfId), true)
       this.logger('info', '登录成功~')
       this.account.name = this.super.nickname
       /** 注册bot */
@@ -82,7 +82,7 @@ export class AdapterICQQ extends AdapterBase implements AdapterType {
 
     /** 监听掉线 掉线后卸载bot并发送消息到所有主人 */
     this.super.on('system.offline', (event) => {
-      clearVerification(Number(this.self_id), true)
+      clearVerification(Number(this.selfId), true)
       unregisterBot('index', this.adapter.index)
       sendToAllAdmin(`[${this.selfId}]账号下线:\n${event?.message}\n发送#QQ上线${this.selfId} 重新登陆`)
     })
@@ -119,7 +119,7 @@ export class AdapterICQQ extends AdapterBase implements AdapterType {
 
     /** 遇到登录错误的信息 */
     this.super.on('system.login.error', (event) => {
-      handleLoginError(Number(this.self_id), event.code, event.message || `登录错误 (${event.code})`)
+      handleLoginError(Number(this.selfId), event.code, event.message || `登录错误 (${event.code})`)
       this.logger('error', `[登录错误] 错误代码: ${event.code}`)
       this.logger('error', `[登录失败] 错误信息: ${event.message}`)
     })
@@ -127,7 +127,7 @@ export class AdapterICQQ extends AdapterBase implements AdapterType {
     await this.super.login(bot.qq, bot.password)
   }
 
-  get self_id () {
+  get selfId () {
     return this.account.uid
   }
 
@@ -274,7 +274,7 @@ export class AdapterICQQ extends AdapterBase implements AdapterType {
       const messageSeq = v.seq
 
       const data = {
-        time: Date.now(),
+        time: v.time,
         messageId,
         messageSeq,
         message_id: messageId,
@@ -581,5 +581,14 @@ export class AdapterICQQ extends AdapterBase implements AdapterType {
   // 先暂时不写
   // async downloadFile () {}
 
-  // async pokeUser (contact: Contact, count?: number | undefined) {}
+  async pokeUser (contact: Contact, targetId: string, count: number = 1): Promise<boolean> {
+    let Func
+    if (contact.scene === 'group') Func = async () => this.super.sendGroupPoke(+contact.peer, +targetId)
+    if (contact.scene === 'friend') Func = async () => this.super.pickFriend(+contact.peer).poke(true)
+    if (!Func) throw new Error('不支持的场景' + contact.scene)
+    for (let i = 0; i < +count; i++) {
+      await Func()
+    }
+    return true
+  }
 }

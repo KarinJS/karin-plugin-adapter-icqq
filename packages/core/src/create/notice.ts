@@ -11,7 +11,9 @@ import {
   GroupAdminEvent,
   GroupMuteEvent,
   GroupTransferEvent,
-  GroupReactionEvent
+  GroupReactionEvent,
+  FriendLikeEvent,
+  FriendOnlineStatusEvent
 } from 'icqq/lib/events'
 import { AdapterICQQ } from '@/core'
 import {
@@ -40,19 +42,21 @@ import {
  * @param bot icqq实例
  */
 export const createNoice = (event:
-  | MemberDecreaseEvent
-  | MemberIncreaseEvent
-  | GroupSignEvent
-  | FriendPokeEvent
-  | FriendRecallEvent
   | FriendIncreaseEvent
   | FriendDecreaseEvent
+  | FriendRecallEvent
+  | FriendPokeEvent
+  | FriendLikeEvent
+  | FriendOnlineStatusEvent
+  | MemberIncreaseEvent
+  | GroupSignEvent
+  | MemberDecreaseEvent
   | GroupRecallEvent
   | GroupAdminEvent
-  | GroupPokeEvent
+  | GroupMuteEvent
   | GroupTransferEvent
-  | GroupReactionEvent
-  | GroupMuteEvent, bot: AdapterICQQ) => {
+  | GroupPokeEvent
+  | GroupReactionEvent, bot: AdapterICQQ) => {
   if (event.notice_type === 'friend') {
     // 好友增加
     if (event.sub_type === 'increase') {
