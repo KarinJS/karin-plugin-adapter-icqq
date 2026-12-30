@@ -1,4 +1,4 @@
-import karin, { config, contactFriend, logger, segment } from 'node-karin'
+import karin, { config, logger, segment } from 'node-karin'
 import lodash from 'node-karin/lodash'
 import moment from 'node-karin/moment'
 

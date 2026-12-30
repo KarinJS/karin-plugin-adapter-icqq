@@ -28,10 +28,6 @@ importers:
         version: 5.9.3
 
   packages/core:
-    dependencies:
-      '@icqqjs/icqq':
-        specifier: 1.13.8
-        version: 1.13.8
     devDependencies:
       '@types/express':
         specifier: ^5.0.3
@@ -40,8 +36,8 @@ importers:
         specifier: ^4.17.20
         version: 4.17.27
       icqq:
-        specifier: npm:@icqqjs/icqq@^1.7.2
-        version: '@icqqjs/icqq@1.12.3'
+        specifier: npm:@icqqjs/icqq@^1.14.0
+        version: '@icqqjs/icqq@1.14.0'
       neostandard:
         specifier: ^0.12.2
         version: 0.12.2(@typescript-eslint/utils@8.72.0(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3)
@@ -408,12 +404,8 @@ packages:
     resolution: {integrity: sha512-bV0Tgo9K4hfPCek+aMAn81RppFKv2ySDQeMoSZuvTASywNTnVJCArCZE2FWqpvIatKu7VMRLWlR1EazvVhDyhQ==}
     engines: {node: '>=18.18'}
 
-  '@icqqjs/icqq@1.12.3':
-    resolution: {integrity: sha512-xZA4cj7w3D8Q08ruUVvrOafVxgUmq237smb8rt7h/WIsBJTvJKzqw8wl4nIlpRvs3Kpkzy/sVODsnxTePmUGsQ==, tarball: https://npm.pkg.github.com/download/@icqqjs/icqq/1.12.3/e1da56ef7b5894bb6758bd0c3aba881a6bd78bc4}
-    engines: {node: '>= v14'}
-
-  '@icqqjs/icqq@1.13.8':
-    resolution: {integrity: sha512-DtaxT9cCUzx3ReVjhK/rVnZytCjbBT7cfFMHBUHe8G6c8C9/z7FxEbPZxNgJOKNXUvvnHC/5fphMlNUp/N2laQ==, tarball: https://npm.pkg.github.com/download/@icqqjs/icqq/1.13.8/d5283878af1e26cc979d984ca179b1e224508bf2}
+  '@icqqjs/icqq@1.14.0':
+    resolution: {integrity: sha512-WZjelsJaisDT+4VCz7B9gZHVn9k7Ca37ef0suDs5SECOrxsopkPjbjssYegBJb79AltXlgMth0K5mBnXEfnZHA==, tarball: https://npm.pkg.github.com/download/@icqqjs/icqq/1.14.0/fca4c96ce02d36a4b56a5a39c54b35ccefdc2edc}
     engines: {node: '>= v14'}
 
   '@internationalized/date@3.12.4':
@@ -1444,14 +1436,6 @@ packages:
     resolution: {integrity: sha512-39BOQLs9ZjKh0/patS9nrT8wc3ioX3/eA/zgbKNopnF2wCqJEoxywwwElATYvRsXdnOxA/OQeQoFZ3rFjVajhg==}
     engines: {node: '>=4.0'}
 
-  debug@2.6.9:
-    resolution: {integrity: sha512-bC7ElrdJaJnPbAP+1EotYvqZsb3ecl5wi6Bfi6BJTUcNowp6cvspg0jXznRTKDjm/E7AdgFBVeAPVMNcKGsHMA==}
-    peerDependencies:
-      supports-color: '*'
-    peerDependenciesMeta:
-      supports-color:
-        optional: true
-
   debug@3.2.7:
     resolution: {integrity: sha512-CFjzYYAi4ThfiQvizrFQevTTXHtnCqWfe7x1AhgEscTz6ZbLbfoLRLPugTQyBth6f8ZERVUSyWHFD/7Wu4t1XQ==}
     peerDependencies:
@@ -1732,8 +1716,8 @@ packages:
   flatted@3.4.4:
     resolution: {integrity: sha512-5+ybhBZANEJxaH3X5evAFatUxLfEHSr7n6kYJ+1Qd0mUqr4eu9gIf6GDbWHf8RJijHrjjO8G+la14SlL2SeS1Q==}
 
-  follow-redirects@1.16.1:
-    resolution: {integrity: sha512-FNvFGzoMLWmE6Yj9spb/zjd7yiNCHiAW9/Tg9CXrQ8wuu32HtlJOwWO11OJafl5FfY3DxTdQ0vj42zU1kvv5jg==}
+  follow-redirects@1.16.3:
+    resolution: {integrity: sha512-toOSoqN6d51Wjf1aOFJYcoVv1aND9rj/CwjLU0Vz40oDuSpWDayCeKe4JpL5NL0WdFvoOOCI3BRo69HahjbR1A==}
     engines: {node: '>=4.0'}
     peerDependencies:
       debug: '*'
@@ -1745,8 +1729,8 @@ packages:
     resolution: {integrity: sha512-dKx12eRCVIzqCxFGplyFKJMPvLEWgmNtUrpTiJIR5u97zEhRG8ySrtboPHZXx7daLxQVrl643cTzbab2tkQjxg==}
     engines: {node: '>= 0.4'}
 
-  form-data@4.0.6:
-    resolution: {integrity: sha512-vKatAh4SlVfgbv+YtmhiRjhEMJsYpsG1Y2rMQtR+SVSbytsSD1YGzDIcrAJmdFec88u/+VoGmxnl+80gL1tRCQ==}
+  form-data@4.0.7:
+    resolution: {integrity: sha512-ih1mhUKO67ZUiadFzRnVmvt++G5h/Cvz2+NBUrxB9ll8z89J3sTnvxRWFXPNttCUE0+XYUnWm8zrBx2xJ89J5g==}
     engines: {node: '>= 6'}
 
   fs-extra@8.1.0:
@@ -1846,8 +1830,8 @@ packages:
   hookable@6.1.2:
     resolution: {integrity: sha512-+abwxtiEA52GCVIsQqut3S/uKTbUwYIp4Pe/vv+6py5XiXBCqMZHg6pA6Y5qhgLSEys0/cYuPbO0z1QFj5ZCmg==}
 
-  iconv-lite@0.4.24:
-    resolution: {integrity: sha512-v3MXnZAcvnywkTUEZomIActle7RXXeedOR31wwl7VlyoXO4Qi9arvSenNQWne1TcRwhCL1HwLI21bEqdpj8/rA==}
+  iconv-lite@0.4.25:
+    resolution: {integrity: sha512-bI+u9Za6N0gnK0qZj9thpIsrz2lI9Ts6118KzCH38OJcJxxdodByB1J/WaVVN6+4uENWCPBFGeXAUu3fKXWnhA==}
     engines: {node: '>=0.10.0'}
 
   ignore@5.3.2:
@@ -2205,9 +2189,6 @@ packages:
     resolution: {integrity: sha512-tzzskb3bG8LvYGFF/mDTpq3jpI6Q9wc3LEmBaghu+DdCssd1FakN7Bc0hVNmEyGq1bq3RgfkCb3cmQLpNPOroA==}
     engines: {node: '>=4'}
 
-  ms@2.0.0:
-    resolution: {integrity: sha512-Tpp60P6IUJDTuOq/5Z8cdskzJujfwqfOTkrwIwj7IRISpnkJnT6SyJ4PCPnGMoFjC9ddhal5KVIYtAt97ix05A==}
-
   ms@2.1.3:
     resolution: {integrity: sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA==}
 
@@ -2219,8 +2200,8 @@ packages:
   natural-compare@1.4.0:
     resolution: {integrity: sha512-OWND8ei3VtNC9h7V60qff3SVobHr996CTwgxubgyQYEpg290h9J0buyECNNJexkFm5sOajh5G116RYA1c8ZMSw==}
 
-  needle@2.9.1:
-    resolution: {integrity: sha512-6R9fqJ5Zcmf+uYaFgdIHmLwNldn5HbK8L5ybn7Uz+ylX/rnOsSp1AHcvQSrCaFN+qNM1wpymHqD7mVasEOlHGQ==}
+  needle@2.9.3:
+    resolution: {integrity: sha512-86RCGDILUEcMrvmvb1sR/eJjO8UdUxtCjP47vXca67FthVOw+wBUfFC2SCu4nyVBkKVO4sc9KaMEGp/4Yzvpsw==}
     engines: {node: '>= 4.4.x'}
     hasBin: true
 
@@ -2336,8 +2317,8 @@ packages:
     resolution: {integrity: sha512-vkcDPrRZo1QZLbn5RLGPpg/WmIQ65qoWWhcGKf/b5eplkkarX0m9z8ppCat4mlOqUsWpyNuYgO3VRyrYHSzX5g==}
     engines: {node: '>= 0.8.0'}
 
-  probe-image-size@7.4.0:
-    resolution: {integrity: sha512-cdEprVtZxV+awMde9X+4jILBFYh4CARxVrQaMl4wY4YcPWbul9jntXrIW95NInBDyJwcVUP3U0T6yukN8rMBaQ==}
+  probe-image-size@7.6.0:
+    resolution: {integrity: sha512-iZ59gQl2/CWj0drY8c4AWMOL3S+l2ylWjwPeqJF9/I+3DWBMZtWFHA0vssPIp/kySXX/Z9jtOEzcjs6yq5Hz4w==}
 
   prop-types@15.8.1:
     resolution: {integrity: sha512-oj87CgZICdulUohogVAR7AjlC0327U4el4L6eAvOqCeudMDVU0NThNaV+b9Df4dXgSP1gXMTnPdhfe/2qDH5cg==}
@@ -2460,8 +2441,8 @@ packages:
   safer-buffer@2.1.2:
     resolution: {integrity: sha512-YZo3K82SD7Riyi0E1EQPojLz7kpepnSQI9IyPbHHg1XXXevb5dJI7tpyN2ADxGcQbHG7vcyRHk0cbwqcQriUtg==}
 
-  sax@1.6.1:
-    resolution: {integrity: sha512-42tBVwLWnaQvW5zc4HbZrTuWccECCZfBi92FDuwtqxasH+JbPB3/FOKb1m222K42R4WxuxzzMsTswfzgtSu64Q==}
+  sax@1.8.1:
+    resolution: {integrity: sha512-eeTfYeNqx5qwVmnVcjreqzKR0tI7o/eTIKSEUjD3Wwje1jnjM0tJSvt4uCgn3HuXbBe7gC58sGhMklF6uCSOpQ==}
     engines: {node: '>=11.0.0'}
 
   scheduler@0.28.0:
@@ -2538,9 +2519,6 @@ packages:
   stop-iteration-iterator@1.1.0:
     resolution: {integrity: sha512-eLoXW/DHyl62zxY4SCaIgnRhuMr6ri4juEYARS8E6sCEqzKpOiE521Ucofdx+KnDZl5xmvGYaaKCk5FEOxJCoQ==}
     engines: {node: '>= 0.4'}
-
-  stream-parser@0.3.1:
-    resolution: {integrity: sha512-bJ/HgKq41nlKvlhccD5kaCr/P+Hu0wPNKPJOH7en+YrJu/9EgqUF+88w5Jb6KNcjOFMhfX4B2asfeAtIGuHObQ==}
 
   streamroller@3.1.5:
     resolution: {integrity: sha512-KFxaM7XT+irxvdqSP1LGLgNWbYN7ay5owZ3r/8t77p+EtSUAfUgtl7be3xtqtOmGUl9K9YPO2ca8133RlTjvKw==}
@@ -3034,30 +3012,13 @@ snapshots:
 
   '@humanwhocodes/retry@0.4.3': {}
 
-  '@icqqjs/icqq@1.12.3':
+  '@icqqjs/icqq@1.14.0':
     dependencies:
       axios: 1.12.0
       log4js: 6.9.1
       long: 5.3.2
       pngjs: 7.0.0
-      probe-image-size: 7.4.0
-      protobufjs: 6.11.6
-      silk-wasm: 3.7.1
-      triptrap: 0.0.17
-      ws: 8.18.0
-    transitivePeerDependencies:
-      - bufferutil
-      - debug
-      - supports-color
-      - utf-8-validate
-
-  '@icqqjs/icqq@1.13.8':
-    dependencies:
-      axios: 1.12.0
-      log4js: 6.9.1
-      long: 5.3.2
-      pngjs: 7.0.0
-      probe-image-size: 7.4.0
+      probe-image-size: 7.6.0
       protobufjs: 6.11.6
       silk-wasm: 3.7.1
       triptrap: 0.0.17
@@ -3863,8 +3824,8 @@ snapshots:
 
   axios@1.12.0:
     dependencies:
-      follow-redirects: 1.16.1
-      form-data: 4.0.6
+      follow-redirects: 1.16.3
+      form-data: 4.0.7
       proxy-from-env: 1.1.0
     transitivePeerDependencies:
       - debug
@@ -3967,10 +3928,6 @@ snapshots:
       is-data-view: 1.0.2
 
   date-format@4.0.14: {}
-
-  debug@2.6.9:
-    dependencies:
-      ms: 2.0.0
 
   debug@3.2.7:
     dependencies:
@@ -4373,13 +4330,13 @@ snapshots:
 
   flatted@3.4.4: {}
 
-  follow-redirects@1.16.1: {}
+  follow-redirects@1.16.3: {}
 
   for-each@0.3.5:
     dependencies:
       is-callable: 1.2.7
 
-  form-data@4.0.6:
+  form-data@4.0.7:
     dependencies:
       asynckit: 0.4.0
       combined-stream: 1.0.8
@@ -4487,7 +4444,7 @@ snapshots:
 
   hookable@6.1.2: {}
 
-  iconv-lite@0.4.24:
+  iconv-lite@0.4.25:
     dependencies:
       safer-buffer: 2.1.2
 
@@ -4826,19 +4783,17 @@ snapshots:
 
   mri@1.2.0: {}
 
-  ms@2.0.0: {}
-
   ms@2.1.3: {}
 
   napi-postinstall@0.3.7: {}
 
   natural-compare@1.4.0: {}
 
-  needle@2.9.1:
+  needle@2.9.3:
     dependencies:
       debug: 3.2.7
-      iconv-lite: 0.4.24
-      sax: 1.6.1
+      iconv-lite: 0.4.25
+      sax: 1.8.1
     transitivePeerDependencies:
       - supports-color
 
@@ -4978,11 +4933,10 @@ snapshots:
 
   prelude-ls@1.2.1: {}
 
-  probe-image-size@7.4.0:
+  probe-image-size@7.6.0:
     dependencies:
       lodash.merge: 4.6.2
-      needle: 2.9.1
-      stream-parser: 0.3.1
+      needle: 2.9.3
     transitivePeerDependencies:
       - supports-color
 
@@ -5168,7 +5122,7 @@ snapshots:
 
   safer-buffer@2.1.2: {}
 
-  sax@1.6.1: {}
+  sax@1.8.1: {}
 
   scheduler@0.28.0: {}
 
@@ -5256,12 +5210,6 @@ snapshots:
     dependencies:
       es-errors: 1.3.0
       internal-slot: 1.1.0
-
-  stream-parser@0.3.1:
-    dependencies:
-      debug: 2.6.9
-    transitivePeerDependencies:
-      - supports-color
 
   streamroller@3.1.5:
     dependencies:

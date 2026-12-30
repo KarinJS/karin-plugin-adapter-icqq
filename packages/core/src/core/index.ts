@@ -578,7 +578,6 @@ export class AdapterICQQ extends AdapterBase implements AdapterType {
   async setAvatar (file: string): Promise<void> {
     await this.super.setAvatar(file)
   }
-
   // 先暂时不写
   // async downloadFile () {}
 

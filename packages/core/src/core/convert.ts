@@ -19,16 +19,26 @@ export async function AdapterConvertKarin (bot: AdapterICQQ, data: Array<Message
         elements.push(segment.text(i.text))
         break
       case 'face':
-        elements.push(segment.face(i.id))
+        elements.push(segment.face(i.id, i.big))
         break
       case 'image':
         elements.push(segment.image(i.url || i.file.toString(), { summary: i.summary, height: i.height, width: i.width, fid: String(i.fid), md5: i.md5 }))
         break
       case 'record':
-        elements.push(segment.record(i.url || i.file.toString(), false))
+        elements.push(segment.record(i.url || i.file.toString(), false, { fid: i.fid, md5: i.md5 }))
         break
       case 'video': {
-        const url = (await bot.super.getVideoUrl(i.fid as string, i.md5 as string)) || ''
+        const actions = {
+          true: {
+            group: bot.super.pickGroup(+contact.peer).getNTVideoUrl,
+            friend: bot.super.pickFriend(+contact.peer).getNTVideoUrl
+          },
+          false: {
+            group: bot.super.pickGroup(+contact.peer).getVideoUrl,
+            friend: bot.super.pickFriend(+contact.peer).getVideoUrl
+          }
+        } as const
+        const url = await actions[String(!!i.nt) as keyof typeof actions]?.[contact.scene === 'group' ? 'group' : 'friend'](i).catch(() => '') || ''
         elements.push(segment.video(url))
         break
       }
@@ -91,7 +101,7 @@ export const KarinConvertAdapter = async (bot: AdapterICQQ, data: Array<SendElem
         elements.push(Segment.text(i.text))
         break
       case 'face':
-        elements.push(Segment.face(i.id))
+        elements.push(Segment.face(i.id, i.isBig))
         break
       case 'at':
         elements.push(Segment.at(Number(i.targetId), i.name))
