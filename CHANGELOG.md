@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.8.5](https://github.com/KarinJS/karin-plugin-adapter-icqq/compare/adapter-icqq-v1.8.4...adapter-icqq-v1.8.5) (2026-12-22)
+
+
+### Bug Fixes
+
+* 修复适配器群申请通知进群答案为空的问题 ([82116cf](https://github.com/KarinJS/karin-plugin-adapter-icqq/commit/82116cfa1d664c02ecbabcc126db6253d70b714f))
+
 ## [1.8.4](https://github.com/KarinJS/karin-plugin-adapter-icqq/compare/adapter-icqq-v1.8.3...adapter-icqq-v1.8.4) (2026-12-10)
 
 
