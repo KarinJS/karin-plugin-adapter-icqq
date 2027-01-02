@@ -1,5 +1,5 @@
 import { MessageElem, Quotable, segment as Segment } from 'icqq'
-import { Contact, Elements, segment, SendElement } from 'node-karin'
+import { Contact, Elements, segment, SendElement, type KarinButton } from 'node-karin'
 import { AdapterICQQ } from './index'
 
 /**
@@ -57,6 +57,37 @@ export async function AdapterConvertKarin (bot: AdapterICQQ, data: Array<Message
       case 'xml':
         elements.push(segment.xml(i.data))
         break
+      case 'markdown':
+        elements.push(segment.markdown(i.content, i.config))
+        break
+      case 'button': {
+        // icqq 的 button 元素是 QQ 官方按钮（rows[].buttons[]），转成 Karin keyboard 交给面板/下游插件
+        const rows = (i.content?.rows || []).map(row => (row.buttons || []).map((btn) => {
+          const action = btn.action || {}
+          const button: KarinButton = {
+            text: btn.render_data?.label || '',
+            show: btn.render_data?.visited_label || undefined,
+            style: btn.render_data?.style,
+            tips: action.unsupport_tips
+          }
+          /** icqq: 0=跳转 1=回调 2=指令 */
+          if (action.type === 0) {
+            button.link = action.data
+          } else {
+            button.data = action.data
+            if (action.type === 1) button.callback = true
+            if (action.enter) button.enter = true
+            if (action.reply) button.reply = true
+          }
+          const permission = action.permission
+          if (permission?.type === 1) button.admin = true
+          else if (permission?.type === 0) button.list = permission.specify_user_ids || []
+          else if (permission?.type === 3) button.role = permission.specify_role_ids || []
+          return button
+        }))
+        elements.push(segment.keyboard(rows))
+        break
+      }
       case 'long_msg': {
         elements.push(segment.longMsg(i.resid))
         break

@@ -9,7 +9,9 @@ import { DiscussMessageEvent, GroupMessageEvent, PrivateMessageEvent } from 'icq
  * @param bot - Bot实例
  */
 export const createMessage = async (event: GroupMessageEvent | PrivateMessageEvent | DiscussMessageEvent, bot: AdapterICQQ) => {
-  const time = event.time
+  // 部分特殊消息（如 QQ 官方机器人的 markdown/按钮消息）协议事件不带 time，
+  // 不能把 undefined 传给 Karin（下游按秒渲染会得到 NaN 日期），实时事件用接收时刻兜底
+  const time = event.time || Math.floor(Date.now() / 1000)
   if (event.message_type === 'private') {
     if (event.sub_type === 'friend') {
       const userId = String(event.sender.user_id)
@@ -41,7 +43,7 @@ export const createMessage = async (event: GroupMessageEvent | PrivateMessageEve
         srcReply: (elements) => bot.sendMsg(contact, elements),
         bot,
         messageId: String(event.message_id),
-        messageSeq: event.time,
+        messageSeq: event.seq,
         elements: await AdapterConvertKarin(bot, event.message, contact),
         contact,
         sender,
@@ -64,7 +66,7 @@ export const createMessage = async (event: GroupMessageEvent | PrivateMessageEve
       srcReply: (elements) => bot.sendMsg(contact, elements),
       bot,
       messageId: String(event.message_id),
-      messageSeq: event.time,
+      messageSeq: event.seq,
       elements: await AdapterConvertKarin(bot, event.message, contact, event.source),
       contact,
       sender,
