@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.8.8](https://github.com/KarinJS/karin-plugin-adapter-icqq/compare/adapter-icqq-v1.8.7...adapter-icqq-v1.8.8) (2027-01-02)
+
+
+### Bug Fixes
+
+* md消息和按钮消息 ([08a637a](https://github.com/KarinJS/karin-plugin-adapter-icqq/commit/08a637a989cb922ffa4d9370ede2c345e74b1994))
+
 ## [1.8.7](https://github.com/KarinJS/karin-plugin-adapter-icqq/compare/adapter-icqq-v1.8.6...adapter-icqq-v1.8.7) (2026-12-30)
 
 
